@@ -60,18 +60,18 @@ const CSS = `
   .dp-root::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:3px}
   .dp-container{padding:28px}
   .dp-stats-grid{display:grid;grid-template-columns:1fr repeat(3,1fr);gap:16px;margin-bottom:26px}
-  .dp-modes-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}
+  .dp-modes-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px}
   .dp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
   .dp-exam-btn{padding:10px 20px;border-radius:12px;background:linear-gradient(135deg,rgba(0,240,255,.12),rgba(99,102,241,.12));border:1px solid rgba(0,240,255,.2);font-size:13px;font-weight:600;color:#00f0ff;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .3s;white-space:nowrap}
   .dp-header-btns{display:flex;gap:10px;align-items:center}
   @media(max-width:900px){
-    .dp-modes-grid{grid-template-columns:repeat(3,1fr)}
+    .dp-modes-grid{grid-template-columns:repeat(2,1fr)}
   }
   @media(max-width:640px){
     .dp-container{padding:16px}
     .dp-stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
     .dp-stats-grid>:first-child{grid-column:1/-1}
-    .dp-modes-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .dp-modes-grid{grid-template-columns:1fr;gap:10px}
     .dp-header{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:20px}
     .dp-header-btns{width:100%}
     .dp-exam-btn{flex:1;justify-content:center}
@@ -217,32 +217,33 @@ export function DashboardPage() {
                 onMouseLeave={() => setHoveredMode(null)}
                 onClick={() => { if (!starting) mode.action(); }}
                 style={{
-                  padding: "28px 24px", borderRadius: 20,
+                  padding: "16px 18px", borderRadius: 16,
                   background: hovered ? `linear-gradient(135deg,${mode.color}08,${mode.color}12)` : "rgba(255,255,255,.025)",
                   border: `1px solid ${hovered ? mode.color + "30" : "rgba(255,255,255,.07)"}`,
                   cursor: isStarting ? "wait" : "pointer",
                   transition: "all .35s cubic-bezier(.4,0,.2,1)",
-                  transform: hovered ? "translateY(-4px)" : "translateY(0)",
-                  boxShadow: hovered ? `0 12px 40px ${mode.color}18` : "none",
+                  transform: hovered ? "translateY(-3px)" : "translateY(0)",
+                  boxShadow: hovered ? `0 10px 32px ${mode.color}18` : "none",
                   position: "relative", overflow: "hidden",
+                  display: "flex", alignItems: "center", gap: 16,
                 }}
               >
                 <div style={{ position: "absolute", top: -30, right: -30, width: 100, height: 100, borderRadius: "50%", background: `radial-gradient(circle,${mode.color}10,transparent)`, transition: "opacity .3s", opacity: hovered ? 1 : 0 }} />
                 {isTeacher && mode.id !== "topics" && mode.id !== "bilets" && (
                   <button
                     onClick={(e) => { e.stopPropagation(); setLinkMode({ flowType: mode.flowType, title: mode.title }); }}
-                    style={{ position: "absolute", top: 12, right: 12, width: 26, height: 26, borderRadius: 7, border: "1px solid rgba(255,255,255,.1)", background: "rgba(255,255,255,.04)", cursor: "pointer", color: "#64748b", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, transition: "all .2s", zIndex: 2 }}
+                    style={{ position: "absolute", top: 10, right: 10, width: 26, height: 26, borderRadius: 7, border: "1px solid rgba(255,255,255,.1)", background: "rgba(255,255,255,.04)", cursor: "pointer", color: "#64748b", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, transition: "all .2s", zIndex: 2 }}
                     onMouseEnter={(e) => { e.currentTarget.style.color = "#00f0ff"; e.currentTarget.style.borderColor = "rgba(0,240,255,.3)"; }}
                     onMouseLeave={(e) => { e.currentTarget.style.color = "#64748b"; e.currentTarget.style.borderColor = "rgba(255,255,255,.1)"; }}
                     title={t.createLink}
                   >🔗</button>
                 )}
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 54, height: 54, borderRadius: 14, background: `linear-gradient(135deg, ${mode.color}20, ${mode.color}10)`, border: `1px solid ${mode.color}25`, marginBottom: 16, boxShadow: hovered ? `0 0 16px ${mode.color}25` : "none", transition: "box-shadow .3s" }}>
-                  <img src={mode.icon} alt={mode.title} style={{ width: 30, height: 30 }} />
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 50, height: 50, borderRadius: 13, background: `linear-gradient(135deg, ${mode.color}20, ${mode.color}10)`, border: `1px solid ${mode.color}25`, flexShrink: 0, boxShadow: hovered ? `0 0 16px ${mode.color}25` : "none", transition: "box-shadow .3s" }}>
+                  <img src={mode.icon} alt={mode.title} style={{ width: 28, height: 28 }} />
                 </div>
-                <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                  <h3 style={{ fontSize: 19, fontWeight: 700, color: "#f1f5f9", margin: 0, letterSpacing: "-0.01em" }}>{mode.title}</h3>
-                  <span style={{ fontSize: 9, fontWeight: 700, padding: "2px 7px", borderRadius: 100, background: `${mode.color}15`, color: mode.color, textTransform: "uppercase", flexShrink: 0, whiteSpace: "nowrap" }}>{mode.badge}</span>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", minWidth: 0 }}>
+                  <h3 style={{ fontSize: 22, fontWeight: 700, color: "#f1f5f9", margin: 0, letterSpacing: "-0.01em" }}>{mode.title}</h3>
+                  <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 100, background: `${mode.color}15`, color: mode.color, textTransform: "uppercase", flexShrink: 0, whiteSpace: "nowrap" }}>{mode.badge}</span>
                 </div>
               </div>
             );
