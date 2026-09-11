@@ -1,4 +1,6 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
+import { PageLoader } from "@/components/shared/LoadingSpinner";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { AppLayout } from "@/layouts/AppLayout";
 import { ProtectedRoute } from "@/components/shared/ProtectedRoute";
@@ -19,9 +21,15 @@ import { ApplicationsPage } from "@/pages/admin/ApplicationsPage";
 import { PlansPage } from "@/pages/admin/PlansPage";
 import { TeacherApplicationPage } from "@/pages/student/TeacherApplicationPage";
 import { StudentTopicsPage } from "@/pages/student/TopicsPage";
+// Foydali / road-signs are code-split so their JS + images load only on demand.
+const FoydaliPage = lazy(() => import("@/pages/student/FoydaliPage").then((m) => ({ default: m.FoydaliPage })));
+const RoadSignsPage = lazy(() => import("@/pages/student/RoadSignsPage").then((m) => ({ default: m.RoadSignsPage })));
+import { AvtomaktablarPage } from "@/pages/student/AvtomaktablarPage";
+import { ProfilePage } from "@/pages/student/ProfilePage";
 import { TestLinkPublicPage } from "@/pages/public/TestLinkPublicPage";
 import { LandingPage } from "@/pages/public/LandingPage";
 import { UsersPage } from "@/pages/admin/UsersPage";
+const AdminRoadSignsPage = lazy(() => import("@/pages/admin/RoadSignsPage").then((m) => ({ default: m.RoadSignsPage })));
 import { PaymentsPage } from "@/pages/admin/PaymentsPage";
 
 export const router = createBrowserRouter([
@@ -48,6 +56,10 @@ export const router = createBrowserRouter([
     ),
     children: [
       { path: "/dashboard", element: <DashboardPage /> },
+      { path: "/foydali", element: <Suspense fallback={<PageLoader />}><FoydaliPage /></Suspense> },
+      { path: "/foydali/yol-belgilari", element: <Suspense fallback={<PageLoader />}><RoadSignsPage /></Suspense> },
+      { path: "/avtomaktablar", element: <AvtomaktablarPage /> },
+      { path: "/profil", element: <ProfilePage /> },
       { path: "/bilets", element: <BiletsPage /> },
       { path: "/attempts/:id", element: <AttemptPage /> },
       { path: "/progress", element: <ProgressPage /> },
@@ -91,6 +103,14 @@ export const router = createBrowserRouter([
         element: (
           <ProtectedRoute roles={["Admin", "SuperAdmin", "Owner"]}>
             <AdminBiletsPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/admin/road-signs",
+        element: (
+          <ProtectedRoute roles={["Admin", "SuperAdmin", "Owner"]}>
+            <Suspense fallback={<PageLoader />}><AdminRoadSignsPage /></Suspense>
           </ProtectedRoute>
         ),
       },

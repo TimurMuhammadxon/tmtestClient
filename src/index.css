@@ -3,7 +3,62 @@
 @tailwind utilities;
 
 @layer base {
+  /* ===== LIGHT (default) ===== */
   :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 192 91% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 22% 34%;
+    --accent: 204 94% 94%;
+    --accent-foreground: 200 98% 25%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 22% 84%;
+    --input: 214 22% 84%;
+    --ring: 192 91% 36%;
+    --radius: 0.75rem;
+    --success: 160 84% 30%;
+    --success-foreground: 0 0% 100%;
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    /* app design tokens (used by inline-styled pages) */
+    --app-bg: #F6F8FB;
+    --app-surface: #FFFFFF;
+    --app-surface-2: #F1F5F9;
+    --app-line: #D7DEE9;
+    --app-ink: #0F172A;
+    --app-muted: #566579;
+    --app-dim: #7C8AA0;
+    --app-teal: #0891B2;
+    --app-teal-light: #0E7490;
+    --app-blue: #2563EB;
+    --app-green: #059669;
+    --app-amber: #D97706;
+    --app-amber-bg: rgba(217,119,6,.09);
+    --app-amber-line: rgba(217,119,6,.28);
+    --app-amber-text: #B4791F;
+    --app-track: #EAF0F5;
+    --app-hero-grad: linear-gradient(180deg,#F5FEFF,#FFFFFF 60%);
+    --app-cta-shadow: 0 10px 22px -10px rgba(8,145,178,.6);
+    --app-cta-ink: #FFFFFF;
+    --app-glow: rgba(8,145,178,.05);
+    --app-track-dash: rgba(255,255,255,.5);
+    --app-shadow: 0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.06);
+    --app-shadow-sm: 0 1px 2px rgba(16,24,40,.05);
+    --app-nav-bg: rgba(255,255,255,.94);
+  }
+
+  /* ===== DARK (current navy look) ===== */
+  .dark {
     --background: 240 25% 5%;
     --foreground: 213 31% 91%;
     --card: 240 17% 8%;
@@ -23,11 +78,35 @@
     --border: 240 15% 14%;
     --input: 240 15% 14%;
     --ring: 184 100% 50%;
-    --radius: 0.75rem;
     --success: 160 84% 39%;
     --success-foreground: 0 0% 98%;
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 98%;
+
+    --app-bg: #0B1426;
+    --app-surface: #111E33;
+    --app-surface-2: #16263F;
+    --app-line: rgba(120,180,220,.12);
+    --app-ink: #EAF2FF;
+    --app-muted: #8DA3C0;
+    --app-dim: #54708F;
+    --app-teal: #22D3EE;
+    --app-teal-light: #67E8F9;
+    --app-blue: #3B82F6;
+    --app-green: #34D399;
+    --app-amber: #F5B451;
+    --app-amber-bg: rgba(245,180,81,.08);
+    --app-amber-line: rgba(245,180,81,.24);
+    --app-amber-text: #C9B592;
+    --app-track: #0B1729;
+    --app-hero-grad: linear-gradient(160deg,#14263F 0%,#101E33 55%,#0F1B2E 100%);
+    --app-cta-shadow: 0 10px 26px -10px rgba(34,211,238,.75);
+    --app-cta-ink: #04121F;
+    --app-glow: rgba(34,211,238,.14);
+    --app-track-dash: rgba(11,20,38,.55);
+    --app-shadow: none;
+    --app-shadow-sm: none;
+    --app-nav-bg: rgba(10,17,32,.94);
   }
 }
 
@@ -41,29 +120,34 @@
   }
 }
 
-/* Custom scrollbar */
+/* Slightly larger base type on desktop */
+@media (min-width: 1024px) {
+  html { font-size: 17px; }
+}
+
+/* Custom scrollbar (theme-neutral) */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: hsl(240 17% 8%);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(240 15% 20%);
+  background: hsl(215 16% 47% / 0.35);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(184 100% 50% / 0.5);
+  background: hsl(var(--primary) / 0.5);
 }
 
-/* Glow utilities */
-.glow-cyan {
+/* Glow utilities (dark only) */
+.dark .glow-cyan {
   box-shadow: 0 0 20px hsl(184 100% 50% / 0.3);
 }
-.glow-cyan-sm {
+.dark .glow-cyan-sm {
   box-shadow: 0 0 10px hsl(184 100% 50% / 0.2);
 }
-.text-glow-cyan {
+.dark .text-glow-cyan {
   text-shadow: 0 0 20px hsl(184 100% 50% / 0.5);
 }

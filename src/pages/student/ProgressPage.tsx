@@ -27,7 +27,7 @@ function mapWeekly(weekly: DailyActivityDto[] | undefined, dayLabels: string[]) 
 
 function MiniBar({ value, color }: { value: number; color: string }) {
   return (
-    <div style={{ width: "100%", height: 6, borderRadius: 3, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+    <div style={{ width: "100%", height: 6, borderRadius: 3, background: "var(--app-track)", overflow: "hidden" }}>
       <div style={{ width: `${Math.min(value, 100)}%`, height: "100%", borderRadius: 3, background: `linear-gradient(90deg, ${color}, ${color}cc)`, boxShadow: `0 0 12px ${color}60`, transition: "width 1.2s cubic-bezier(0.4,0,0.2,1)" }} />
     </div>
   );
@@ -38,7 +38,7 @@ function useGradeBadge() {
   return (grade: string) => {
     switch (grade) {
       case "A'lo": return <Badge variant="success">{t.excellent}</Badge>;
-      case "Yaxshi": return <Badge className="bg-blue-950/60 text-blue-400 border-blue-800/50">{t.good}</Badge>;
+      case "Yaxshi": return <Badge className="bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-400 dark:border-blue-800/50">{t.good}</Badge>;
       case "Naqsh": return <Badge variant="warning">{t.needRepeat}</Badge>;
       case "Kritik": return <Badge variant="destructive">{t.critical}</Badge>;
       default: return <Badge variant="outline">{grade}</Badge>;
@@ -103,6 +103,58 @@ export function ProgressPage() {
         <h1 className="text-2xl font-bold">{t.progress}</h1>
         <p className="text-muted-foreground mt-1">{t.yourResults}</p>
       </div>
+
+      {/* Summary — solved / correct / wrong + mastery (moved here from the dashboard) */}
+      {dashboard && (
+        <div className="space-y-3">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
+            {[
+              { num: dashboard.totalAnswered, suffix: "", cap: t.statSolved, color: "var(--app-ink)" },
+              { num: Math.round(dashboard.accuracyPercent), suffix: "%", cap: t.statCorrect, color: "var(--app-green)" },
+              { num: Math.max(0, dashboard.totalAnswered - dashboard.totalCorrect), suffix: "", cap: t.statWrong, color: "var(--app-amber)" },
+            ].map((s, i) => (
+              <div key={i} style={{ background: "var(--app-surface)", border: "1px solid var(--app-line)", borderRadius: 16, padding: "14px 12px" }}>
+                <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: "-.03em", color: s.color, fontFamily: "'JetBrains Mono', monospace", lineHeight: 1 }}>{s.num}{s.suffix}</div>
+                <div style={{ marginTop: 5, fontSize: 13, color: "var(--app-muted)", fontWeight: 500 }}>{s.cap}</div>
+              </div>
+            ))}
+          </div>
+          {(() => {
+            const total = dashboard.totalQuestions;
+            const covered = dashboard.coveredQuestions;
+            const mastered = dashboard.masteredQuestions;
+            const mPct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+            const cPct = total > 0 ? Math.round((covered / total) * 100) : 0;
+            const bar = (pct: number, grad: string) => (
+              <div style={{ height: 8, borderRadius: 4, background: "var(--app-track)", overflow: "hidden" }}>
+                <div style={{ width: `${pct}%`, height: "100%", borderRadius: 4, background: grad, transition: "width 1s cubic-bezier(.4,0,.2,1)" }} />
+              </div>
+            );
+            return (
+              <div style={{ padding: 18, borderRadius: 16, background: "var(--app-surface)", border: "1px solid var(--app-line)" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 16 }}>
+                  <span style={{ fontSize: 15, fontWeight: 600, color: "var(--app-muted)" }}>{t.masteryTitle}</span>
+                  <span style={{ fontSize: 23, fontWeight: 800, color: "var(--app-teal)", fontFamily: "'JetBrains Mono', monospace" }}>
+                    {mastered}<span style={{ color: "var(--app-dim)", fontSize: 14 }}> / {total}</span>
+                  </span>
+                </div>
+                <div style={{ marginBottom: 12 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "var(--app-muted)", marginBottom: 6 }}>
+                    <span>{t.masteredLabel}</span><span>{mPct}%</span>
+                  </div>
+                  {bar(mPct, "linear-gradient(90deg,var(--app-teal-light),var(--app-teal))")}
+                </div>
+                <div>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, color: "var(--app-muted)", marginBottom: 6 }}>
+                    <span>{t.coveredLabel}</span><span>{cPct}%</span>
+                  </div>
+                  {bar(cPct, "linear-gradient(90deg,var(--app-blue),#8b5cf6)")}
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
 
       <Tabs defaultValue="topics">
         <TabsList className="flex w-full justify-start overflow-x-auto sm:grid sm:grid-cols-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -294,21 +346,21 @@ export function ProgressPage() {
                   <div style={{ display: "flex", alignItems: "flex-end", gap: 12, height: 200, paddingBottom: 28, position: "relative" }}>
                     <div style={{ position: "absolute", left: 0, top: 0, bottom: 28, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                       {[100, 75, 50, 25, 0].map((v) => (
-                        <span key={v} style={{ fontSize: 9, color: "#475569", fontFamily: "'JetBrains Mono', monospace" }}>{v}%</span>
+                        <span key={v} style={{ fontSize: 9, color: "var(--app-dim)", fontFamily: "'JetBrains Mono', monospace" }}>{v}%</span>
                       ))}
                     </div>
                     {[0, 25, 50, 75, 100].map((v) => (
-                      <div key={v} style={{ position: "absolute", left: 28, right: 0, bottom: `${28 + (v / 100) * 160}px`, borderBottom: "1px solid rgba(255,255,255,.05)" }} />
+                      <div key={v} style={{ position: "absolute", left: 28, right: 0, bottom: `${28 + (v / 100) * 160}px`, borderBottom: "1px solid var(--app-line)" }} />
                     ))}
                     <div style={{ display: "flex", alignItems: "flex-end", gap: 10, flex: 1, marginLeft: 34, height: 160 }}>
                       {weeklyData.map((d, i) => (
                         <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                          <div style={{ width: "100%", maxWidth: 44, borderRadius: 6, height: d.correct > 0 ? `${(d.correct / 100) * 148}px` : "3px", background: d.correct > 0 ? "linear-gradient(180deg,#00f0ff,#6366f1)" : "rgba(255,255,255,.06)", boxShadow: d.correct > 0 ? "0 0 16px rgba(0,240,255,.15)" : "none", position: "relative", transition: "height 1s cubic-bezier(0.4,0,0.2,1)" }}>
+                          <div style={{ width: "100%", maxWidth: 44, borderRadius: 6, height: d.correct > 0 ? `${(d.correct / 100) * 148}px` : "3px", background: d.correct > 0 ? "linear-gradient(180deg,var(--app-teal),#6366f1)" : "var(--app-line)", boxShadow: d.correct > 0 ? "0 0 16px hsl(var(--primary) / 0.15)" : "none", position: "relative", transition: "height 1s cubic-bezier(0.4,0,0.2,1)" }}>
                             {d.correct > 0 && (
-                              <div style={{ position: "absolute", top: -20, left: "50%", transform: "translateX(-50%)", fontSize: 9, fontWeight: 600, color: "#00f0ff", fontFamily: "'JetBrains Mono', monospace", whiteSpace: "nowrap" }}>{d.correct}%</div>
+                              <div style={{ position: "absolute", top: -20, left: "50%", transform: "translateX(-50%)", fontSize: 9, fontWeight: 600, color: "var(--app-teal)", fontFamily: "'JetBrains Mono', monospace", whiteSpace: "nowrap" }}>{d.correct}%</div>
                             )}
                           </div>
-                          <span style={{ fontSize: 10, color: d.tests > 0 ? "#94a3b8" : "#475569", fontWeight: 500 }}>{d.day}</span>
+                          <span style={{ fontSize: 10, color: d.tests > 0 ? "var(--app-muted)" : "var(--app-dim)", fontWeight: 500 }}>{d.day}</span>
                         </div>
                       ))}
                     </div>
@@ -363,8 +415,8 @@ export function ProgressPage() {
                       key={answer.id}
                       className={cn(
                         "p-4 rounded-lg border-2 text-sm",
-                        isCorrect && "border-emerald-500/50 bg-emerald-950/30 text-emerald-300",
-                        isChosen && !isCorrect && "border-red-500/50 bg-red-950/30 text-red-300",
+                        isCorrect && "border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300",
+                        isChosen && !isCorrect && "border-red-500/50 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300",
                         !isCorrect && !isChosen && "border-border opacity-50"
                       )}
                     >

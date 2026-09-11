@@ -363,7 +363,7 @@ export function QuestionsPage() {
                           className={cn(
                             "flex items-center gap-2 rounded-md px-2 py-1 text-xs",
                             a.isCorrect
-                              ? "bg-emerald-950/30 text-emerald-400 border border-emerald-800/30"
+                              ? "bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30"
                               : "bg-muted/50 text-muted-foreground"
                           )}
                         >
@@ -500,7 +500,7 @@ export function QuestionsPage() {
                   key={i}
                   className={cn(
                     "border rounded-lg p-4 space-y-3",
-                    answer.isCorrect && "border-emerald-600/50 bg-emerald-950/20"
+                    answer.isCorrect && "border-emerald-500 bg-emerald-50 dark:border-emerald-600/50 dark:bg-emerald-950/20"
                   )}
                 >
                   <div className="flex items-center justify-between">

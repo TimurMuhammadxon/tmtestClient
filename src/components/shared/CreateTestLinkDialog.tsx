@@ -59,7 +59,7 @@ export function CreateTestLinkDialog({ open, onClose, defaultTitle, flowType, bi
             <div className="rounded-lg p-4 space-y-2" style={{ background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.2)" }}>
               <p className="text-sm font-medium text-emerald-400">{t.linkCreated}</p>
               <div className="flex items-center gap-2">
-                <code className="flex-1 text-xs rounded px-3 py-2 font-mono break-all" style={{ background: "rgba(0,0,0,0.3)", border: "1px solid rgba(0,240,255,0.1)", color: "#00f0ff" }}>{linkUrl}</code>
+                <code className="flex-1 text-xs rounded px-3 py-2 font-mono break-all" style={{ background: "rgba(0,0,0,0.3)", border: "1px solid hsl(var(--primary) / 0.1)", color: "var(--app-teal)" }}>{linkUrl}</code>
                 <Button size="icon" variant="outline" onClick={handleCopy} className="flex-shrink-0" title={t.copyLink}>
                   {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
                 </Button>

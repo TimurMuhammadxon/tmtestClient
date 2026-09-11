@@ -73,13 +73,13 @@ export function BiletsPage() {
 
       {subModal && (
         <div style={{ position: "fixed", inset: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 24, background: "rgba(0,0,0,.7)", backdropFilter: "blur(8px)" }} onClick={() => setSubModal(false)}>
-          <div style={{ background: "#111117", border: "1px solid rgba(255,255,255,.1)", borderRadius: 24, padding: 40, maxWidth: 380, width: "100%", boxShadow: "0 24px 80px rgba(0,0,0,.6)", textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
+          <div style={{ background: "var(--app-surface)", border: "1px solid var(--app-line)", borderRadius: 24, padding: 40, maxWidth: 380, width: "100%", boxShadow: "0 24px 80px rgba(0,0,0,.6)", textAlign: "center" }} onClick={(e) => e.stopPropagation()}>
             <img src="/pravadrive-icon-obuna.svg" alt="" style={{ width: 56, height: 56, margin: "0 auto 16px" }} />
-            <h3 style={{ fontSize: 20, fontWeight: 700, color: "#e2e8f0", marginBottom: 8, fontFamily: "inherit" }}>{t.subscriptionRequired}</h3>
-            <p style={{ fontSize: 14, color: "#64748b", marginBottom: 28, lineHeight: 1.6, fontFamily: "inherit" }}>{t.subRequiredBilet}</p>
+            <h3 style={{ fontSize: 20, fontWeight: 700, color: "var(--app-ink)", marginBottom: 8, fontFamily: "inherit" }}>{t.subscriptionRequired}</h3>
+            <p style={{ fontSize: 14, color: "var(--app-muted)", marginBottom: 28, lineHeight: 1.6, fontFamily: "inherit" }}>{t.subRequiredBilet}</p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
-              <button onClick={() => setSubModal(false)} style={{ padding: "10px 20px", borderRadius: 10, background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.1)", color: "#94a3b8", cursor: "pointer", fontSize: 14, fontFamily: "inherit" }}>{t.close}</button>
-              <button onClick={() => { setSubModal(false); navigate("/subscription"); }} style={{ padding: "10px 20px", borderRadius: 10, background: "linear-gradient(135deg,#00f0ff,#6366f1)", border: "none", color: "#0a0a0f", cursor: "pointer", fontSize: 14, fontWeight: 700, fontFamily: "inherit" }}>{t.getSubscription} →</button>
+              <button onClick={() => setSubModal(false)} style={{ padding: "10px 20px", borderRadius: 10, background: "var(--app-surface-2)", border: "1px solid var(--app-line)", color: "var(--app-muted)", cursor: "pointer", fontSize: 14, fontFamily: "inherit" }}>{t.close}</button>
+              <button onClick={() => { setSubModal(false); navigate("/subscription"); }} style={{ padding: "10px 20px", borderRadius: 10, background: "linear-gradient(135deg,var(--app-teal),#6366f1)", border: "none", color: "var(--app-cta-ink)", cursor: "pointer", fontSize: 14, fontWeight: 700, fontFamily: "inherit" }}>{t.getSubscription} →</button>
             </div>
           </div>
         </div>

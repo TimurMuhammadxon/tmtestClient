@@ -3,11 +3,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import { attemptsApi } from "@/api/attempts";
 
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { PageLoader } from "@/components/shared/LoadingSpinner";
 import { useTranslation, getFlowLabel } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import {
   CheckCircle, XCircle, Clock, ArrowLeft, ArrowRight, Flag, AlertTriangle,
   BookOpen, Volume2,
@@ -18,6 +17,8 @@ import { toast } from "@/components/ui/use-toast";
 const EXAM_FLOW = "Exam";
 // delay before auto-advancing to next question (ms)
 const CORRECT_ADVANCE_DELAY = 600;
+// remembers the last viewed question so a background reload resumes in place
+const ATTEMPT_POS_KEY = "pd-attempt-pos";
 const EXAM_ADVANCE_DELAY = 500;
 
 function formatTime(seconds: number) {
@@ -46,6 +47,11 @@ export function AttemptPage() {
   const qc = useQueryClient();
 
   const [currentIndex, setCurrentIndex] = useState(0);
+  const activeChipRef = useRef<HTMLButtonElement>(null);
+  const navStartXRef = useRef(0);
+  const navMovedRef = useRef(false);
+  const posRestoredRef = useRef(false);
+  const fitRef = useRef<HTMLDivElement>(null);
   const [answerStates, setAnswerStates] = useState<Record<string, AnswerState>>({});
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const [finished, setFinished] = useState(false);
@@ -53,6 +59,12 @@ export function AttemptPage() {
   const [showQoida, setShowQoida] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const autoAdvanceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Keep the active number chip in view (matters for Marathon — ~1300 questions).
+  useEffect(() => {
+    activeChipRef.current?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [currentIndex]);
+
 
   const { data: attempt, isLoading } = useQuery({
     queryKey: ["attempt", id],
@@ -94,7 +106,50 @@ export function AttemptPage() {
       }
       setAnswerStates(pre);
     }
+    // Resume the last viewed question after a background reload (see IdleReloader).
+    if (attempt.status === "InProgress" && attempt.questions && !posRestoredRef.current) {
+      posRestoredRef.current = true;
+      try {
+        const raw = localStorage.getItem(ATTEMPT_POS_KEY);
+        if (raw) {
+          const saved = JSON.parse(raw) as { id?: string; index?: number };
+          if (saved.id === attempt.id && typeof saved.index === "number"
+              && saved.index >= 0 && saved.index < attempt.questions.length) {
+            setCurrentIndex(saved.index);
+          }
+        }
+      } catch { /* ignore malformed storage */ }
+    }
   }, [attempt]);
+
+  // Auto-fit the question + image + answers into the visible area so the user
+  // doesn't have to scroll. Shrinks font/padding/image via a --fit multiplier,
+  // down to a readable floor; extreme cases still scroll.
+  useLayoutEffect(() => {
+    const el = fitRef.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.setProperty("--fit", "1");
+      const top = el.getBoundingClientRect().top;
+      const reserved = 92; // bottom nav bar + breathing room
+      const avail = window.innerHeight - top - reserved;
+      const natural = el.scrollHeight;
+      if (natural > 0 && natural > avail) {
+        el.style.setProperty("--fit", String(Math.max(0.6, avail / natural)));
+      }
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [currentIndex, answerStates, attempt]);
+
+  // Persist the current position so a mid-test reload can resume in place.
+  useEffect(() => {
+    if (!id || finished) return;
+    try {
+      localStorage.setItem(ATTEMPT_POS_KEY, JSON.stringify({ id, index: currentIndex }));
+    } catch { /* ignore quota/private-mode errors */ }
+  }, [id, currentIndex, finished]);
 
   // Countdown timer
   useEffect(() => {
@@ -120,11 +175,13 @@ export function AttemptPage() {
     return () => {
       if (autoAdvanceRef.current) clearTimeout(autoAdvanceRef.current);
       if (timerRef.current) clearInterval(timerRef.current);
+      // Drop the (potentially huge, e.g. Marathon ~1300 questions) attempt payload
+      // from cache as soon as we leave the test — keeps the WebView memory light.
+      qc.removeQueries({ queryKey: ["attempt", id] });
     };
-  }, []);
+  }, [id, qc]);
 
   const isExam = attempt?.flowType === EXAM_FLOW;
-  const isMarathon = attempt?.flowType === "Marathon";
 
   const finishMutation = useMutation({
     mutationFn: () => attemptsApi.finish(id!),
@@ -137,6 +194,7 @@ export function AttemptPage() {
         total: result.totalQuestions,
         wrongCount: wc,
       });
+      try { localStorage.removeItem(ATTEMPT_POS_KEY); } catch { /* ignore */ }
       qc.invalidateQueries({ queryKey: ["dashboard"] });
     },
   });
@@ -259,8 +317,6 @@ export function AttemptPage() {
 
   const questions = attempt.questions;
   const currentQ: AttemptQuestionDto | undefined = questions[currentIndex];
-  const answeredCount = Object.keys(answerStates).length;
-  const progress = (answeredCount / questions.length) * 100;
   const wrongCount = Object.values(answerStates).filter((s) => !s.isCorrect).length;
 
   // ─── Finish screen ─────────────────────────────────────────────────────────
@@ -356,10 +412,7 @@ export function AttemptPage() {
       {/* Header row — single line: counter left, actions right */}
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <span className="block text-xs text-muted-foreground leading-tight">{getFlowLabel(attempt.flowType)}</span>
-          <div className="text-base font-semibold leading-tight whitespace-nowrap">
-            {t.question} {currentIndex + 1} {t.of} {questions.length}
-          </div>
+          <span className="block text-base font-semibold leading-tight truncate">{getFlowLabel(attempt.flowType)}</span>
         </div>
 
         <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -414,52 +467,47 @@ export function AttemptPage() {
         </div>
       </div>
 
-      {/* Progress bar */}
-      <div className="space-y-1">
-        <Progress value={progress} className="h-2" />
-        <p className="text-xs text-muted-foreground text-right">
-          {answeredCount}/{questions.length} {t.answered}
-        </p>
+      {/* Question navigator — single scrollable row above the content (all modes) */}
+      <div
+        className="relative"
+        onTouchStart={(e) => { e.stopPropagation(); navStartXRef.current = e.touches[0].clientX; navMovedRef.current = false; }}
+        onTouchMove={(e) => { if (Math.abs(e.touches[0].clientX - navStartXRef.current) > 6) navMovedRef.current = true; }}
+      >
+        <div className="flex gap-1.5 overflow-x-auto py-1.5 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {questions.map((q, i) => {
+            const state = answerStates[q.questionId];
+            return (
+              <button
+                key={q.questionId}
+                ref={i === currentIndex ? activeChipRef : undefined}
+                onClick={() => { if (navMovedRef.current) return; goTo(i); }}
+                className={cn(
+                  "flex-shrink-0 w-9 h-9 rounded-lg text-[15px] font-bold transition-colors",
+                  i === currentIndex && "ring-2 ring-primary ring-offset-1 ring-offset-background",
+                  state?.isCorrect === true && "bg-green-500 text-white",
+                  state?.isCorrect === false && "bg-red-500 text-white",
+                  !state && "bg-secondary text-secondary-foreground hover:bg-secondary/70"
+                )}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
+        </div>
+        {/* fade hint that the row scrolls */}
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent" />
       </div>
 
-      {/* Question navigator — single scrollable row above the content */}
-      {!isMarathon && (
-        <div className="relative">
-          <div className="flex gap-1.5 overflow-x-auto py-1.5 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {questions.map((q, i) => {
-              const state = answerStates[q.questionId];
-              return (
-                <button
-                  key={q.questionId}
-                  onClick={() => goTo(i)}
-                  className={cn(
-                    "flex-shrink-0 w-7 h-7 rounded-md text-[11px] font-semibold transition-colors",
-                    i === currentIndex && "ring-2 ring-primary ring-offset-1 ring-offset-background",
-                    state?.isCorrect === true && "bg-green-500 text-white",
-                    state?.isCorrect === false && "bg-red-500 text-white",
-                    !state && "bg-secondary text-secondary-foreground hover:bg-secondary/70"
-                  )}
-                >
-                  {i + 1}
-                </button>
-              );
-            })}
-          </div>
-          {/* fade hint that the row scrolls */}
-          <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-background to-transparent" />
-        </div>
-      )}
-
       {/* Question: two-column when image exists, single column otherwise */}
-      <div className={cn(
+      <div ref={fitRef} className={cn(
         currentQ.imageUrl
-          ? "lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4 lg:items-start space-y-4 lg:space-y-0"
+          ? "lg:grid lg:grid-cols-2 lg:gap-x-6 lg:gap-y-4 lg:items-start space-y-2 lg:space-y-0"
           : "space-y-4 lg:max-w-3xl"
       )}>
         {/* Question — top-left on wide screens */}
         <p
-          className="font-medium leading-relaxed lg:col-start-1 lg:row-start-1"
-          style={{ fontSize: "clamp(1.05rem, 0.95rem + 0.7vw, 1.6rem)" }}
+          className="font-semibold leading-snug lg:col-start-1 lg:row-start-1"
+          style={{ fontSize: "calc(clamp(1.05rem, 0.95rem + 0.7vw, 1.6rem) * var(--fit, 1))" }}
         >
           {currentQ.text}
         </p>
@@ -470,14 +518,15 @@ export function AttemptPage() {
             <img
               src={currentQ.imageUrl}
               alt=""
-              className="w-full rounded-lg max-h-[38vh] lg:max-h-[28rem] object-contain bg-muted"
+              className="w-full rounded-lg object-contain bg-muted border border-border"
+              style={{ maxHeight: "calc(38vh * var(--fit, 1))" }}
             />
           </div>
         )}
 
         {/* Answers — left column, below the question on wide screens */}
         <div className="space-y-3 lg:col-start-1 lg:row-start-2">
-            <div className="space-y-3">
+            <div style={{ display: "flex", flexDirection: "column", gap: "calc(12px * var(--fit, 1))" }}>
               {currentQ.answers.map((answer) => {
               const chosen = currentAnswerState?.chosenId === answer.id;
               const isCorrectAnswer = currentAnswerState?.correctId === answer.id;
@@ -486,11 +535,12 @@ export function AttemptPage() {
               return (
                 <button
                   key={answer.id}
+                  style={{ padding: "calc(13px * var(--fit, 1))" }}
                   className={cn(
-                    "w-full text-left p-3.5 rounded-lg border-2 transition-all text-sm",
-                    !revealed && "border-border hover:border-primary/50 hover:bg-primary/5",
-                    revealed && isCorrectAnswer && "border-emerald-500/50 bg-emerald-950/30 text-emerald-300",
-                    revealed && chosen && !isCorrectAnswer && "border-red-500/50 bg-red-950/30 text-red-300",
+                    "w-full text-left rounded-lg border-2 transition-all text-sm",
+                    !revealed && "bg-card dark:bg-transparent border-border hover:border-primary hover:bg-primary/5 shadow-sm dark:shadow-none",
+                    revealed && isCorrectAnswer && "border-emerald-500/50 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300",
+                    revealed && chosen && !isCorrectAnswer && "border-red-500/50 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300",
                     revealed && !chosen && !isCorrectAnswer && "border-border opacity-50",
                     (revealed || finished || answerMutation.isPending) && "cursor-default"
                   )}
@@ -499,8 +549,9 @@ export function AttemptPage() {
                 >
                   <div className="flex items-center gap-3">
                     <span
+                      style={{ width: "calc(28px * var(--fit, 1))", height: "calc(28px * var(--fit, 1))", fontSize: "calc(12px * var(--fit, 1))" }}
                       className={cn(
-                        "flex-shrink-0 w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-bold",
+                        "flex-shrink-0 rounded-full border-2 flex items-center justify-center font-bold",
                         !revealed && "border-muted-foreground/30",
                         revealed && isCorrectAnswer && "border-emerald-600 bg-emerald-600 text-white",
                         revealed && chosen && !isCorrectAnswer && "border-red-600 bg-red-600 text-white",
@@ -509,7 +560,7 @@ export function AttemptPage() {
                     >
                       {`F${currentQ.answers.indexOf(answer) + 1}`}
                     </span>
-                    <span className="leading-relaxed" style={{ fontSize: "clamp(0.9rem, 0.85rem + 0.4vw, 1.2rem)" }}>{answer.text}</span>
+                    <span className="leading-snug" style={{ fontSize: "calc(clamp(0.9rem, 0.85rem + 0.4vw, 1.2rem) * var(--fit, 1))" }}>{answer.text}</span>
                     {revealed && isCorrectAnswer && (
                       <CheckCircle className="h-4 w-4 text-emerald-400 ml-auto flex-shrink-0" />
                     )}
@@ -523,7 +574,7 @@ export function AttemptPage() {
           </div>
 
           {showQoida && currentQ.explanation && !!currentAnswerState && (
-            <div className="rounded-lg border border-cyan-500/20 bg-cyan-950/15 p-4">
+            <div className="rounded-lg border border-cyan-500/20 bg-cyan-50 dark:bg-cyan-950/15 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <BookOpen className="h-4 w-4 text-cyan-400" />
                 <span className="text-sm font-semibold text-cyan-400">{t.qoida}</span>

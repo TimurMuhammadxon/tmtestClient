@@ -22,6 +22,17 @@ declare global {
         initDataUnsafe?: { start_param?: string };
         onEvent?(event: string, cb: () => void): void;
         offEvent?(event: string, cb: () => void): void;
+        BackButton?: {
+          show(): void;
+          hide(): void;
+          onClick(cb: () => void): void;
+          offClick(cb: () => void): void;
+          isVisible?: boolean;
+        };
+        enableClosingConfirmation?(): void;
+        disableClosingConfirmation?(): void;
+        showConfirm?(message: string, cb: (confirmed: boolean) => void): void;
+        close?(): void;
       };
     };
   }
@@ -33,6 +44,9 @@ const queryClient = new QueryClient({
     queries: {
       retry: 1,
       staleTime: 5 * 60 * 1000,
+      // Free inactive query data sooner — the Telegram WebView is memory-constrained
+      // and Android evicts it under pressure. Don't hoard big payloads once unviewed.
+      gcTime: 3 * 60 * 1000,
       // Resume is handled explicitly by SessionRevalidator (token first, then refetch),
       // so we disable the default focus storm that fired many requests before refresh.
       refetchOnWindowFocus: false,
@@ -69,6 +83,45 @@ function SessionRevalidator() {
       document.removeEventListener("visibilitychange", revalidate);
       window.removeEventListener("focus", revalidate);
       tg?.offEvent?.("activated", revalidate);
+    };
+  }, []);
+  return null;
+}
+
+// Telegram WebView often freezes after the app sits in the background for a while
+// (the OS suspends it). When we come back after a long idle, do a clean reload
+// instead of leaving a dead/frozen screen. AttemptPage persists its position so a
+// reload mid-test resumes on the same question.
+function IdleReloader() {
+  useEffect(() => {
+    const RELOAD_AFTER_MS = 90_000;
+    let hiddenAt: number | null = null;
+
+    const onHide = () => { if (hiddenAt === null) hiddenAt = Date.now(); };
+    const onShow = () => {
+      if (document.visibilityState !== "visible") return;
+      if (hiddenAt !== null && Date.now() - hiddenAt > RELOAD_AFTER_MS) {
+        window.location.reload();
+        return;
+      }
+      hiddenAt = null;
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") onHide();
+      else onShow();
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onHide);
+    const tg = window.Telegram?.WebApp;
+    tg?.onEvent?.("deactivated", onHide);
+    tg?.onEvent?.("activated", onShow);
+
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onHide);
+      tg?.offEvent?.("deactivated", onHide);
+      tg?.offEvent?.("activated", onShow);
     };
   }, []);
   return null;
@@ -154,6 +207,7 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <LanguageSync />
         <SessionRevalidator />
+        <IdleReloader />
         <TelegramAutoLogin>
           <RouterProvider router={router} />
         </TelegramAutoLogin>

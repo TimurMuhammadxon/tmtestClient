@@ -42,7 +42,7 @@ export function CompleteProfileModal({ onClose }: { onClose: () => void }) {
       <div
         style={{
           position: "relative", zIndex: 1,
-          background: "#111117", border: "1px solid rgba(255,255,255,0.1)",
+          background: "var(--app-surface)", border: "1px solid var(--app-line)",
           borderRadius: 20, padding: 32, width: "100%", maxWidth: 380,
           boxShadow: "0 24px 80px rgba(0,0,0,0.6)",
           fontFamily: "'Outfit', sans-serif",
@@ -52,29 +52,29 @@ export function CompleteProfileModal({ onClose }: { onClose: () => void }) {
         <div style={{ textAlign: "center", marginBottom: 24 }}>
           <div style={{
             width: 56, height: 56, borderRadius: 16, margin: "0 auto 16px",
-            background: "linear-gradient(135deg, rgba(0,240,255,0.15), rgba(124,58,237,0.15))",
-            border: "1px solid rgba(0,240,255,0.2)",
+            background: "linear-gradient(135deg, hsl(var(--primary) / 0.15), rgba(124,58,237,0.15))",
+            border: "1px solid hsl(var(--primary) / 0.2)",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontSize: 28,
           }}>👋</div>
-          <h3 style={{ fontSize: 18, fontWeight: 700, color: "#e2e8f0", margin: 0 }}>
+          <h3 style={{ fontSize: 18, fontWeight: 700, color: "var(--app-ink)", margin: 0 }}>
             {t.firstName} {t.lastName}
           </h3>
-          <p style={{ fontSize: 13, color: "#64748b", marginTop: 6 }}>
+          <p style={{ fontSize: 13, color: "var(--app-muted)", marginTop: 6 }}>
             {t.enterAccount}
           </p>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <div>
-            <label style={{ fontSize: 12, color: "rgba(148,163,184,0.7)", display: "block", marginBottom: 6 }}>
+            <label style={{ fontSize: 12, color: "var(--app-muted)", display: "block", marginBottom: 6 }}>
               {t.firstName} *
             </label>
             <input
               style={{
                 width: "100%", padding: "10px 12px", borderRadius: 8,
-                background: "rgba(255,255,255,0.04)", border: "1px solid rgba(0,240,255,0.15)",
-                color: "#e2e8f0", fontSize: 14, fontFamily: "inherit", outline: "none",
+                background: "var(--app-surface-2)", border: "1px solid hsl(var(--primary) / 0.15)",
+                color: "var(--app-ink)", fontSize: 14, fontFamily: "inherit", outline: "none",
               }}
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
@@ -84,14 +84,14 @@ export function CompleteProfileModal({ onClose }: { onClose: () => void }) {
             />
           </div>
           <div>
-            <label style={{ fontSize: 12, color: "rgba(148,163,184,0.7)", display: "block", marginBottom: 6 }}>
+            <label style={{ fontSize: 12, color: "var(--app-muted)", display: "block", marginBottom: 6 }}>
               {t.lastName}
             </label>
             <input
               style={{
                 width: "100%", padding: "10px 12px", borderRadius: 8,
-                background: "rgba(255,255,255,0.04)", border: "1px solid rgba(0,240,255,0.15)",
-                color: "#e2e8f0", fontSize: 14, fontFamily: "inherit", outline: "none",
+                background: "var(--app-surface-2)", border: "1px solid hsl(var(--primary) / 0.15)",
+                color: "var(--app-ink)", fontSize: 14, fontFamily: "inherit", outline: "none",
               }}
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
@@ -107,8 +107,8 @@ export function CompleteProfileModal({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               style={{
                 flex: 1, padding: "10px", borderRadius: 10,
-                background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)",
-                color: "#94a3b8", cursor: "pointer", fontSize: 14, fontFamily: "inherit",
+                background: "var(--app-surface-2)", border: "1px solid var(--app-line)",
+                color: "var(--app-muted)", cursor: "pointer", fontSize: 14, fontFamily: "inherit",
               }}
             >{t.close}</button>
             <button
@@ -116,9 +116,9 @@ export function CompleteProfileModal({ onClose }: { onClose: () => void }) {
               disabled={saving || !firstName.trim()}
               style={{
                 flex: 1, padding: "10px", borderRadius: 10,
-                background: saving || !firstName.trim() ? "rgba(0,240,255,0.2)" : "linear-gradient(135deg,#00f0ff,#6366f1)",
+                background: saving || !firstName.trim() ? "hsl(var(--primary) / 0.2)" : "linear-gradient(135deg,var(--app-teal),#6366f1)",
                 border: "none",
-                color: saving || !firstName.trim() ? "#64748b" : "#0a0a0f",
+                color: saving || !firstName.trim() ? "var(--app-muted)" : "var(--app-cta-ink)",
                 cursor: saving || !firstName.trim() ? "not-allowed" : "pointer",
                 fontSize: 14, fontWeight: 700, fontFamily: "inherit",
               }}

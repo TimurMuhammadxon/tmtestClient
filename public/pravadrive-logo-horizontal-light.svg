@@ -1,0 +1,28 @@
+<svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="neonL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0891B2"/>
+      <stop offset=".5" stop-color="#0E7490"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- symbol -->
+  <g transform="translate(18,30) scale(0.7)">
+    <g fill="none" stroke="url(#neonL)" stroke-width="11" stroke-linecap="round">
+      <circle cx="100" cy="100" r="62"/>
+      <line x1="100" y1="83" x2="100" y2="44"/>
+      <line x1="85" y1="109" x2="52" y2="128"/>
+      <line x1="115" y1="109" x2="148" y2="128"/>
+    </g>
+    <circle cx="100" cy="100" r="17" fill="#FFFFFF" stroke="url(#neonL)" stroke-width="6"/>
+    <path d="M92 41 L100 29 L108 41" fill="none" stroke="#0891B2" stroke-width="7"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="185" y="120" font-family="Montserrat, 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif"
+        font-size="64" font-weight="800" letter-spacing="-1">
+    <tspan fill="#0F172A">Prava</tspan><tspan fill="url(#neonL)">Drive</tspan>
+  </text>
+</svg>
