@@ -59,25 +59,26 @@
 
   /* ===== DARK (current navy look) ===== */
   .dark {
-    --background: 240 25% 5%;
-    --foreground: 213 31% 91%;
-    --card: 240 17% 8%;
-    --card-foreground: 213 31% 91%;
-    --popover: 240 17% 9%;
-    --popover-foreground: 213 31% 91%;
-    --primary: 184 100% 50%;
-    --primary-foreground: 240 25% 5%;
-    --secondary: 240 15% 13%;
-    --secondary-foreground: 213 31% 91%;
-    --muted: 240 15% 12%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 240 15% 15%;
-    --accent-foreground: 213 31% 91%;
+    /* Navy palette — matches the DashboardPage dark look across the whole app */
+    --background: 220 55% 10%;
+    --foreground: 213 100% 96%;
+    --card: 217 50% 13%;
+    --card-foreground: 213 100% 96%;
+    --popover: 217 50% 14%;
+    --popover-foreground: 213 100% 96%;
+    --primary: 188 84% 53%;
+    --primary-foreground: 220 55% 10%;
+    --secondary: 217 48% 17%;
+    --secondary-foreground: 213 100% 96%;
+    --muted: 217 45% 16%;
+    --muted-foreground: 214 29% 65%;
+    --accent: 217 48% 19%;
+    --accent-foreground: 213 100% 96%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 15% 14%;
-    --input: 240 15% 14%;
-    --ring: 184 100% 50%;
+    --border: 214 30% 22%;
+    --input: 214 30% 22%;
+    --ring: 188 84% 53%;
     --success: 160 84% 39%;
     --success-foreground: 0 0% 98%;
     --warning: 38 92% 50%;
@@ -116,13 +117,45 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Outfit', system-ui, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 }
 
 /* Slightly larger base type on desktop */
 @media (min-width: 1024px) {
   html { font-size: 17px; }
+}
+
+/* Desktop + Light only → Zinc neutral palette (mobile light & all dark unchanged).
+   :root:not(.dark) matches light theme; the media query limits it to desktop. */
+@media (min-width: 1024px) {
+  :root:not(.dark) {
+    /* shadcn tokens */
+    --background: 0 0% 98%;        /* zinc-50 */
+    --foreground: 240 6% 10%;      /* zinc-900 */
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 10%;
+    --secondary: 240 5% 96%;       /* zinc-100 */
+    --secondary-foreground: 240 6% 10%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 34%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 10%;
+    --border: 240 6% 90%;          /* zinc-200 */
+    --input: 240 6% 90%;
+    /* app design tokens */
+    --app-bg: #FAFAFA;
+    --app-surface: #FFFFFF;
+    --app-surface-2: #F4F4F5;
+    --app-line: #E4E4E7;
+    --app-ink: #18181B;
+    --app-muted: #52525B;
+    --app-dim: #A1A1AA;
+    --app-track: #F4F4F5;
+    --app-hero-grad: linear-gradient(180deg, #FAFAFA, #FFFFFF 60%);
+  }
 }
 
 /* Custom scrollbar (theme-neutral) */

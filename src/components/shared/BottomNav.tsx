@@ -21,7 +21,7 @@ export function BottomNav() {
         backdropFilter: "blur(14px)",
         borderTop: "1px solid var(--app-line)",
         paddingBottom: "env(safe-area-inset-bottom)",
-        fontFamily: "'Manrope', system-ui, sans-serif",
+        fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
       }}
     >
       {items.map(({ to, icon: Icon, label }) => (

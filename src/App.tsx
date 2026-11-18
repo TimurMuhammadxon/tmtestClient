@@ -175,13 +175,13 @@ function TelegramAutoLogin({ children }: { children: ReactNode }) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#0a0a0f",
+        background: "var(--app-bg)",
       }}>
         <div style={{
           width: "32px",
           height: "32px",
-          border: "2px solid rgba(0,240,255,0.15)",
-          borderTopColor: "#00f0ff",
+          border: "2px solid var(--app-line)",
+          borderTopColor: "var(--app-teal)",
           borderRadius: "50%",
           animation: "spin 0.8s linear infinite",
         }} />

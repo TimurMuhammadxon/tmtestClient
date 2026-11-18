@@ -46,17 +46,17 @@ export function LoginPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 style={{ color: "#e2e8f0", fontSize: "22px", fontWeight: 700, margin: 0 }}>
+        <h2 style={{ color: "var(--app-ink)", fontSize: "22px", fontWeight: 700, margin: 0 }}>
           {t.login}
         </h2>
-        <p style={{ color: "rgba(148, 163, 184, 0.6)", fontSize: "13px", marginTop: "4px" }}>
+        <p style={{ color: "var(--app-muted)", fontSize: "13px", marginTop: "4px" }}>
           {t.enterAccount}
         </p>
       </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="space-y-1.5">
-          <Label htmlFor="email" style={{ color: "rgba(148, 163, 184, 0.8)", fontSize: "13px" }}>
+          <Label htmlFor="email" style={{ color: "var(--app-muted)", fontSize: "13px" }}>
             {t.email}
           </Label>
           <Input
@@ -65,19 +65,19 @@ export function LoginPage() {
             placeholder="email@example.com"
             autoComplete="email"
             style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(0,240,255,0.1)",
-              color: "#e2e8f0",
+              background: "var(--app-surface-2)",
+              border: "1px solid var(--app-line)",
+              color: "var(--app-ink)",
             }}
             {...register("email")}
           />
           {errors.email && (
-            <p style={{ color: "#f87171", fontSize: "12px" }}>{t.email}</p>
+            <p style={{ color: "#dc2626", fontSize: "12px" }}>{t.email}</p>
           )}
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="password" style={{ color: "rgba(148, 163, 184, 0.8)", fontSize: "13px" }}>
+          <Label htmlFor="password" style={{ color: "var(--app-muted)", fontSize: "13px" }}>
             {t.password}
           </Label>
           <div className="relative">
@@ -87,16 +87,16 @@ export function LoginPage() {
               placeholder="••••••••"
               autoComplete="current-password"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(0,240,255,0.1)",
-                color: "#e2e8f0",
+                background: "var(--app-surface-2)",
+                border: "1px solid var(--app-line)",
+                color: "var(--app-ink)",
                 paddingRight: "2.5rem",
               }}
               {...register("password")}
             />
             <button
               type="button"
-              style={{ color: "rgba(148, 163, 184, 0.5)" }}
+              style={{ color: "var(--app-dim)" }}
               className="absolute right-3 top-1/2 -translate-y-1/2 hover:text-slate-300 transition-colors"
               onClick={() => setShowPass((v) => !v)}
             >
@@ -104,7 +104,7 @@ export function LoginPage() {
             </button>
           </div>
           {errors.password && (
-            <p style={{ color: "#f87171", fontSize: "12px" }}>{t.password}</p>
+            <p style={{ color: "#dc2626", fontSize: "12px" }}>{t.password}</p>
           )}
         </div>
 
@@ -114,7 +114,7 @@ export function LoginPage() {
             border: "1px solid rgba(239, 68, 68, 0.2)",
             borderRadius: "8px",
             padding: "10px 12px",
-            color: "#f87171",
+            color: "#dc2626",
             fontSize: "13px",
           }}>
             {error}
@@ -128,11 +128,11 @@ export function LoginPage() {
             width: "100%",
             padding: "10px 16px",
             background: isSubmitting
-              ? "rgba(0, 240, 255, 0.2)"
-              : "linear-gradient(135deg, #00f0ff, #0099ff)",
+              ? "var(--app-surface-2)"
+              : "linear-gradient(135deg, var(--app-teal), var(--app-blue))",
             border: "none",
             borderRadius: "8px",
-            color: isSubmitting ? "rgba(148, 163, 184, 0.6)" : "#0a0a0f",
+            color: isSubmitting ? "var(--app-dim)" : "var(--app-cta-ink)",
             fontWeight: 600,
             fontSize: "14px",
             cursor: isSubmitting ? "not-allowed" : "pointer",
@@ -140,7 +140,7 @@ export function LoginPage() {
             alignItems: "center",
             justifyContent: "center",
             gap: "8px",
-            boxShadow: isSubmitting ? "none" : "0 0 20px rgba(0, 240, 255, 0.3)",
+            boxShadow: isSubmitting ? "none" : "var(--app-cta-shadow)",
             transition: "all 0.2s",
             fontFamily: "'Outfit', sans-serif",
           }}
@@ -151,9 +151,9 @@ export function LoginPage() {
       </form>
 
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <div style={{ flex: 1, height: "1px", background: "rgba(255,255,255,0.07)" }} />
-        <span style={{ fontSize: "12px", color: "rgba(148,163,184,0.4)" }}>{t.or}</span>
-        <div style={{ flex: 1, height: "1px", background: "rgba(255,255,255,0.07)" }} />
+        <div style={{ flex: 1, height: "1px", background: "var(--app-line)" }} />
+        <span style={{ fontSize: "12px", color: "var(--app-dim)" }}>{t.or}</span>
+        <div style={{ flex: 1, height: "1px", background: "var(--app-line)" }} />
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -193,7 +193,7 @@ export function LoginPage() {
             borderRadius: "8px",
             background: "rgba(0,136,204,0.12)",
             border: "1px solid rgba(0,136,204,0.25)",
-            color: "#40b3e0",
+            color: "#0088cc",
             fontSize: "14px",
             fontWeight: 600,
             textDecoration: "none",
@@ -216,11 +216,11 @@ export function LoginPage() {
         </a>
       </div>
 
-      <p style={{ textAlign: "center", fontSize: "13px", color: "rgba(148, 163, 184, 0.5)" }}>
+      <p style={{ textAlign: "center", fontSize: "13px", color: "var(--app-muted)" }}>
         {t.noAccount}{" "}
         <Link
           to="/register"
-          style={{ color: "#00f0ff", fontWeight: 600, textDecoration: "none" }}
+          style={{ color: "var(--app-teal)", fontWeight: 600, textDecoration: "none" }}
         >
           {t.register}
         </Link>

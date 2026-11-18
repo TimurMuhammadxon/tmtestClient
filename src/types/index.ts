@@ -75,7 +75,7 @@ export interface PublicBiletQuestionDto {
 }
 
 // Attempts
-export type FlowType = 1 | 2 | 3 | 4 | 5 | 6;
+export type FlowType = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export type AttemptStatus = "InProgress" | "Completed" | "Passed" | "Failed";
 
 export interface AttemptAnswerDto {

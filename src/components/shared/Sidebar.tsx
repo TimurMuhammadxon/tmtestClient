@@ -138,7 +138,7 @@ export function Sidebar({ collapsed, onToggle, mobile, onClose }: SidebarProps) 
           <button
             onClick={onToggle}
             style={{ color: "var(--app-muted)" }}
-            className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors"
+            className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
             {collapsed ? <Menu className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
           </button>
@@ -147,7 +147,7 @@ export function Sidebar({ collapsed, onToggle, mobile, onClose }: SidebarProps) 
           <button
             onClick={onClose}
             style={{ color: "var(--app-muted)" }}
-            className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors"
+            className="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -207,7 +207,7 @@ export function Sidebar({ collapsed, onToggle, mobile, onClose }: SidebarProps) 
             }}
             title={t.language}
             style={{ color: "var(--app-teal)", fontSize: 10, fontWeight: 700, letterSpacing: "0.05em" }}
-            className="w-full h-8 rounded-lg flex items-center justify-center hover:bg-white/5 transition-colors"
+            className="w-full h-8 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
           >
             {LANG_OPTIONS.find((o) => o.code === lang)?.label}
           </button>
@@ -259,7 +259,7 @@ export function Sidebar({ collapsed, onToggle, mobile, onClose }: SidebarProps) 
               onClick={() => setSettingsOpen(true)}
               title="Sozlash"
               style={{ color: "var(--app-muted)" }}
-              className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center hover:bg-white/5 hover:text-slate-300 transition-colors"
+              className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center hover:bg-black/5 dark:hover:bg-white/5 hover:text-foreground transition-colors"
             >
               <Settings className="h-4 w-4" />
             </button>

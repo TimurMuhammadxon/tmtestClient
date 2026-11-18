@@ -10,7 +10,7 @@ export function ComingSoon({ icon, title, description }: {
   return (
     <div
       className="flex flex-col items-center justify-center text-center gap-4 px-6"
-      style={{ minHeight: "65vh", fontFamily: "'Manrope', system-ui, sans-serif" }}
+      style={{ minHeight: "65vh", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" }}
     >
       <div
         className="grid place-items-center"

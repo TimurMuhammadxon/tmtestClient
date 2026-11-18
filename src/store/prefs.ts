@@ -20,9 +20,7 @@ function getCustom(): boolean {
 function getTheme(): Theme {
   const saved = localStorage.getItem(THEME_KEY);
   if (saved === "dark" || saved === "light") return saved; // explicit user choice wins
-  // No explicit choice yet: dark by default on desktop, light on mobile.
-  const isDesktop = typeof window !== "undefined" && window.matchMedia("(min-width: 900px)").matches;
-  return isDesktop ? "dark" : "light";
+  return "light"; // default light on all devices
 }
 
 export function applyTheme(theme: Theme) {

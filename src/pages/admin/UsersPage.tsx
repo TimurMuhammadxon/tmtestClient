@@ -13,11 +13,11 @@ import { toast } from "@/components/ui/use-toast";
 import { ChevronLeft, ChevronRight, Gift, Search } from "lucide-react";
 
 const ROLE_COLORS: Record<string, string> = {
-  Owner:      "bg-purple-950/50 text-purple-400 border border-purple-800/30",
-  SuperAdmin: "bg-red-950/50 text-red-400 border border-red-800/30",
-  Admin:      "bg-orange-950/50 text-amber-400 border border-amber-800/30",
-  Teacher:    "bg-blue-950/50 text-cyan-400 border border-cyan-800/30",
-  Student:    "bg-slate-900/50 text-slate-400 border border-slate-700/30",
+  Owner:      "bg-purple-100 text-purple-700 border border-purple-200 dark:bg-purple-950/50 dark:text-purple-400 dark:border-purple-800/30",
+  SuperAdmin: "bg-red-100 text-red-700 border border-red-200 dark:bg-red-950/50 dark:text-red-400 dark:border-red-800/30",
+  Admin:      "bg-orange-100 text-orange-700 border border-orange-200 dark:bg-orange-950/50 dark:text-amber-400 dark:border-amber-800/30",
+  Teacher:    "bg-blue-100 text-blue-700 border border-blue-200 dark:bg-blue-950/50 dark:text-cyan-400 dark:border-cyan-800/30",
+  Student:    "bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-900/50 dark:text-slate-400 dark:border-slate-700/30",
 };
 
 export function UsersPage() {
@@ -69,7 +69,7 @@ export function UsersPage() {
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: "Jami foydalanuvchilar", value: stats.totalUsers, sub: `+${stats.newUsersToday} bugun`, color: "#00f0ff" },
+            { label: "Jami foydalanuvchilar", value: stats.totalUsers, sub: `+${stats.newUsersToday} bugun`, color: "var(--app-teal)" },
             { label: "Faol obunalar", value: stats.activeSubscriptions, sub: `${stats.paidOrders} to'lov`, color: "#10b981" },
             { label: "Jami urinishlar", value: stats.totalAttempts, sub: "barcha testlar", color: "#8b5cf6" },
             { label: "Daromad (so'm)", value: stats.totalRevenueSom.toLocaleString("uz-UZ"), sub: `${stats.newUsersThisWeek} ta yangi (hafta)`, color: "#f59e0b" },
@@ -127,7 +127,7 @@ export function UsersPage() {
                     <TableCell className="text-sm">{[u.firstName, u.lastName].filter(Boolean).join(" ") || "—"}</TableCell>
                     <TableCell className="font-mono text-sm">{u.email}</TableCell>
                     <TableCell>
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${ROLE_COLORS[u.role] ?? "bg-slate-900/50 text-slate-400"}`}>
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${ROLE_COLORS[u.role] ?? "bg-slate-100 text-slate-600 dark:bg-slate-900/50 dark:text-slate-400"}`}>
                         {u.role}
                       </span>
                     </TableCell>

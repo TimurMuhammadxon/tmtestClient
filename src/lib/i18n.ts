@@ -97,6 +97,12 @@ const translations = {
     flowExam: "Imtihon",
     flowMarathon: "Marafon",
     flowMistakes: "Xatolar ustida ishlash",
+    flowNewQuestions: "Yangi savollar",
+    modeNewQuestions: "Yangi savollar",
+    modeNewQuestionsDesc: "Eng so'nggi qo'shilgan savollar",
+    badgeNew: "Yangi",
+    newQuestionsPick: "So'nggi nechta savol?",
+    newQuestionsUnit: "ta savol",
 
     // Progress
     topicsProgress: "Mavzular bo'yicha",
@@ -265,7 +271,7 @@ const translations = {
     subscriptionRequired: "Obuna kerak",
     subscriptionRequiredDesc: "Barcha test rejimlaridan foydalanish uchun faol obuna kerak",
     getSubscription: "Obuna olish",
-    subExpired: "Obuna muddati tugadi. Testlarni ishlash uchun to'lovni amalga oshiring.",
+    subExpired: "Obuna tugadi",
     subExpirestoday: "Obuna muddati bugun tugaydi! To'lovni amalga oshiring.",
     subExpiresSoon: "Obuna muddati {days} kundan so'ng tugaydi. To'lovni kechiktirmang.",
     pay: "To'lash",
@@ -284,11 +290,11 @@ const translations = {
     statusCompleted: "Yakunlandi",
     statusInProgress: "Jarayonda",
     mistakes: "xato",
-    examFailTitle: "Imtihon rad etildi",
+    examFailTitle: "Siz imtihondan o'tmadingiz",
     exam3Mistakes: "3 ta xato qilindingiz — imtihon tugadi",
     examPassMin: "O'tish uchun kamida 18/20 to'g'ri javob kerak edi",
     testCompleted: "Test yakunlandi",
-    congratsPassed: "Tabriklaymiz! O'tdingiz",
+    congratsPassed: "Tabriklaymiz! Imtihondan o'tdingiz",
     failedResult: "Muvaffaqiyatsiz",
     correctAnswerCount: "to'g'ri javob",
     correctShort: "to'g'ri",
@@ -386,6 +392,7 @@ const translations = {
     modeCustomDesc: "Mavzularni tanlang · savol sonini belgilang",
     badgeRecommend: "Tavsiya",
     badgeCount: "62 ta",
+    biletsUnit: "ta",
     badgeOfficial: "Rasmiy",
     badgeUnlimited: "Cheksiz",
     badgeCustomizable: "Sozlanadi",
@@ -522,6 +529,12 @@ const translations = {
     flowExam: "Экзамен",
     flowMarathon: "Марафон",
     flowMistakes: "Работа над ошибками",
+    flowNewQuestions: "Новые вопросы",
+    modeNewQuestions: "Новые вопросы",
+    modeNewQuestionsDesc: "Самые свежие добавленные вопросы",
+    badgeNew: "Новое",
+    newQuestionsPick: "Сколько последних вопросов?",
+    newQuestionsUnit: "вопр.",
 
     // Progress
     topicsProgress: "По темам",
@@ -690,7 +703,7 @@ const translations = {
     subscriptionRequired: "Нужна подписка",
     subscriptionRequiredDesc: "Для доступа ко всем режимам тестов нужна активная подписка",
     getSubscription: "Купить подписку",
-    subExpired: "Подписка истекла. Оплатите для продолжения.",
+    subExpired: "Подписка истекла",
     subExpirestoday: "Подписка истекает сегодня! Оплатите сейчас.",
     subExpiresSoon: "Подписка истекает через {days} дн. Не откладывайте оплату.",
     pay: "Оплатить",
@@ -709,11 +722,11 @@ const translations = {
     statusCompleted: "Завершён",
     statusInProgress: "В процессе",
     mistakes: "ошибок",
-    examFailTitle: "Экзамен не сдан",
+    examFailTitle: "Вы не сдали экзамен",
     exam3Mistakes: "Вы допустили 3 ошибки — экзамен окончен",
     examPassMin: "Для сдачи нужно минимум 18/20 правильных ответов",
     testCompleted: "Тест завершён",
-    congratsPassed: "Поздравляем! Вы сдали",
+    congratsPassed: "Поздравляем! Вы сдали экзамен",
     failedResult: "Не сдали",
     correctAnswerCount: "правильных ответов",
     correctShort: "правильно",
@@ -811,6 +824,7 @@ const translations = {
     modeCustomDesc: "Выберите темы · задайте количество вопросов",
     badgeRecommend: "Рекомендуем",
     badgeCount: "100 шт",
+    biletsUnit: "шт",
     badgeOfficial: "Официал.",
     badgeUnlimited: "Безлимит",
     badgeCustomizable: "Настраив.",
@@ -947,6 +961,12 @@ const translations = {
     flowExam: "Имтиҳон",
     flowMarathon: "Марафон",
     flowMistakes: "Хатолар устида ишлаш",
+    flowNewQuestions: "Янги саволлар",
+    modeNewQuestions: "Янги саволлар",
+    modeNewQuestionsDesc: "Энг сўнгги қўшилган саволлар",
+    badgeNew: "Янги",
+    newQuestionsPick: "Сўнгги нечта савол?",
+    newQuestionsUnit: "та савол",
 
     // Progress
     topicsProgress: "Мавзулар бўйича",
@@ -1115,7 +1135,7 @@ const translations = {
     subscriptionRequired: "Обуна керак",
     subscriptionRequiredDesc: "Барча тест режимларидан фойдаланиш учун фаол обуна керак",
     getSubscription: "Обуна олиш",
-    subExpired: "Обуна муддати тугади. Тестларни ишлаш учун тўловни амалга оширинг.",
+    subExpired: "Обуна тугади",
     subExpirestoday: "Обуна муддати бугун тугайди! Тўловни амалга оширинг.",
     subExpiresSoon: "Обуна муддати {days} кундан сўнг тугайди. Тўловни кечиктирманг.",
     pay: "Тўлаш",
@@ -1134,11 +1154,11 @@ const translations = {
     statusCompleted: "Якунланди",
     statusInProgress: "Жараёнда",
     mistakes: "хато",
-    examFailTitle: "Имтиҳон рад этилди",
+    examFailTitle: "Сиз имтиҳондан ўтмадингиз",
     exam3Mistakes: "3 та хато қилиндингиз — имтиҳон тугади",
     examPassMin: "Ўтиш учун камида 18/20 тўғри жавоб керак эди",
     testCompleted: "Тест якунланди",
-    congratsPassed: "Табриклаймиз! Ўтдингиз",
+    congratsPassed: "Табриклаймиз! Имтиҳондан ўтдингиз",
     failedResult: "Муваффақиятсиз",
     correctAnswerCount: "тўғри жавоб",
     correctShort: "тўғри",
@@ -1236,6 +1256,7 @@ const translations = {
     modeCustomDesc: "Мавзуларни танланг · савол сонини белгиланг",
     badgeRecommend: "Тавсия",
     badgeCount: "100 та",
+    biletsUnit: "та",
     badgeOfficial: "Расмий",
     badgeUnlimited: "Чексиз",
     badgeCustomizable: "Созланади",
@@ -1302,7 +1323,7 @@ export const t = new Proxy({} as (typeof translations)["uz-latn"], {
   },
 });
 
-export type FlowType = "Bilet" | "Topic" | "Custom" | "Exam" | "Marathon" | "Mistakes";
+export type FlowType = "Bilet" | "Topic" | "Custom" | "Exam" | "Marathon" | "Mistakes" | "NewQuestions";
 
 export function getFlowLabel(flow: string): string {
   const tr = getT();
@@ -1313,6 +1334,7 @@ export function getFlowLabel(flow: string): string {
     case "Exam": return tr.flowExam;
     case "Marathon": return tr.flowMarathon;
     case "Mistakes": return tr.flowMistakes;
+    case "NewQuestions": return tr.flowNewQuestions;
     default: return flow;
   }
 }

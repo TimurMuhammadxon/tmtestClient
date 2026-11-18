@@ -10,8 +10,8 @@ const alertVariants = cva(
         default: "bg-background text-foreground",
         destructive:
           "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
-        success: "border-emerald-800/40 bg-emerald-950/20 text-emerald-400 [&>svg]:text-emerald-400",
-        warning: "border-amber-800/40 bg-amber-950/20 text-amber-400 [&>svg]:text-amber-400",
+        success: "border-emerald-200 bg-emerald-50 text-emerald-700 [&>svg]:text-emerald-700 dark:border-emerald-800/40 dark:bg-emerald-950/20 dark:text-emerald-400 dark:[&>svg]:text-emerald-400",
+        warning: "border-amber-200 bg-amber-50 text-amber-700 [&>svg]:text-amber-700 dark:border-amber-800/40 dark:bg-amber-950/20 dark:text-amber-400 dark:[&>svg]:text-amber-400",
       },
     },
     defaultVariants: { variant: "default" },

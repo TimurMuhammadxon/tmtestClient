@@ -23,7 +23,7 @@ export function AuthLayout() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#0a0a0f",
+        background: "var(--app-bg)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -67,19 +67,19 @@ export function AuthLayout() {
           <div style={{
             display: "inline-flex", alignItems: "center", justifyContent: "center",
             width: "64px", height: "64px", borderRadius: "16px",
-            background: "linear-gradient(135deg, #00f0ff, #7c3aed)",
-            boxShadow: "0 0 30px rgba(0, 240, 255, 0.3), 0 0 60px rgba(124, 58, 237, 0.2)",
+            background: "linear-gradient(135deg, var(--app-teal), var(--app-blue))",
+            boxShadow: "var(--app-cta-shadow)",
             marginBottom: "1rem",
           }}>
-            <GraduationCap style={{ width: "32px", height: "32px", color: "white" }} />
+            <GraduationCap style={{ width: "32px", height: "32px", color: "var(--app-cta-ink)" }} />
           </div>
           <h1 style={{
-            fontSize: "20px", fontWeight: 700, color: "#e2e8f0",
+            fontSize: "20px", fontWeight: 700, color: "var(--app-ink)",
             letterSpacing: "0.05em", margin: "0",
           }}>
             {t.authTitle}
           </h1>
-          <p style={{ color: "rgba(148, 163, 184, 0.6)", fontSize: "13px", marginTop: "4px" }}>
+          <p style={{ color: "var(--app-muted)", fontSize: "13px", marginTop: "4px" }}>
             {t.authSubtitle}
           </p>
 
@@ -92,8 +92,8 @@ export function AuthLayout() {
                 style={{
                   padding: "4px 12px", borderRadius: 6, border: "none", cursor: "pointer",
                   fontSize: 11, fontWeight: 600, fontFamily: "inherit", transition: "all .2s",
-                  background: lang === o.code ? "rgba(0,240,255,0.12)" : "rgba(255,255,255,0.04)",
-                  color: lang === o.code ? "#00f0ff" : "rgba(148,163,184,0.5)",
+                  background: lang === o.code ? "var(--app-teal)" : "var(--app-surface-2)",
+                  color: lang === o.code ? "var(--app-cta-ink)" : "var(--app-muted)",
                 }}
               >{o.label}</button>
             ))}
@@ -102,12 +102,12 @@ export function AuthLayout() {
 
         {/* Card */}
         <div style={{
-          background: "rgba(13, 13, 22, 0.8)",
+          background: "var(--app-surface)",
           backdropFilter: "blur(20px)",
-          border: "1px solid rgba(0, 240, 255, 0.1)",
+          border: "1px solid var(--app-line)",
           borderRadius: "16px",
           padding: "2rem",
-          boxShadow: "0 25px 50px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 240, 255, 0.05)",
+          boxShadow: "var(--app-shadow)",
         }}>
           <Outlet />
         </div>

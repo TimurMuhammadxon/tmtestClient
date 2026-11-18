@@ -44,12 +44,12 @@ export function TestLinkPublicPage() {
     startMutation.mutate();
   };
 
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center" style={{ background: "#0a0a0f" }}><PageLoader /></div>;
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center" style={{ background: "var(--app-bg)" }}><PageLoader /></div>;
 
   if (error || !link) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-4" style={{ background: "#0a0a0f" }}>
-        <Card className="max-w-md w-full" style={{ background: "rgba(13,13,22,0.9)", border: "1px solid rgba(239,68,68,0.2)" }}>
+      <div className="min-h-screen flex items-center justify-center p-4" style={{ background: "var(--app-bg)" }}>
+        <Card className="max-w-md w-full" style={{ background: "var(--app-surface)", border: "1px solid rgba(239,68,68,0.2)" }}>
           <CardContent className="flex flex-col items-center py-12 gap-4 text-center">
             <AlertTriangle className="h-12 w-12 text-destructive" />
             <h2 className="text-xl font-bold">{t.linkNotFound}</h2>
@@ -65,14 +65,14 @@ export function TestLinkPublicPage() {
   const canStart = link.isActive && !isExpired && attemptsLeft > 0;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4" style={{ background: "#0a0a0f" }}>
+    <div className="min-h-screen flex flex-col items-center justify-center p-4" style={{ background: "var(--app-bg)" }}>
       <div className="w-full max-w-md mb-3">
         <button onClick={() => navigate(isAuthenticated() ? "/dashboard" : "/")} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
           <ArrowLeft className="h-4 w-4" />
           {t.back}
         </button>
       </div>
-      <Card className="max-w-md w-full" style={{ background: "rgba(13,13,22,0.9)", border: "1px solid rgba(0,240,255,0.1)", boxShadow: "0 25px 50px rgba(0,0,0,0.5)" }}>
+      <Card className="max-w-md w-full" style={{ background: "var(--app-surface)", border: "1px solid var(--app-line)", boxShadow: "var(--app-shadow)" }}>
         <CardHeader className="text-center">
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
             <BookOpen className="h-8 w-8 text-primary" />
@@ -99,13 +99,13 @@ export function TestLinkPublicPage() {
             <div className="flex items-center gap-2 p-3 bg-destructive/10 rounded-lg text-destructive text-sm"><AlertTriangle className="h-4 w-4" />{t.linkExpired}</div>
           )}
           {attemptsLeft <= 0 && link.isActive && !isExpired && (
-            <div className="flex items-center gap-2 p-3 rounded-lg text-sm" style={{ background: "rgba(245,158,11,0.1)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.2)" }}>
+            <div className="flex items-center gap-2 p-3 rounded-lg text-sm" style={{ background: "var(--app-amber-bg)", color: "var(--app-amber-text)", border: "1px solid var(--app-amber-line)" }}>
               <AlertTriangle className="h-4 w-4" />{t.attemptsUsedUp}
             </div>
           )}
 
           {startError && (
-            <div className="flex items-start gap-2 p-3 rounded-lg text-sm" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)", color: "#f87171" }}>
+            <div className="flex items-start gap-2 p-3 rounded-lg text-sm" style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.25)", color: "#dc2626" }}>
               <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>{startError}</span>
             </div>
           )}

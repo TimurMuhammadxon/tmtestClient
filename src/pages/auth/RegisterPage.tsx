@@ -50,20 +50,20 @@ export function RegisterPage() {
   };
 
   const inputStyle = {
-    background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(0,240,255,0.1)",
-    color: "#e2e8f0",
+    background: "var(--app-surface-2)",
+    border: "1px solid var(--app-line)",
+    color: "var(--app-ink)",
   };
 
-  const labelStyle = { color: "rgba(148, 163, 184, 0.8)", fontSize: "13px" };
+  const labelStyle = { color: "var(--app-muted)", fontSize: "13px" };
 
   return (
     <div className="space-y-5">
       <div>
-        <h2 style={{ color: "#e2e8f0", fontSize: "22px", fontWeight: 700, margin: 0 }}>
+        <h2 style={{ color: "var(--app-ink)", fontSize: "22px", fontWeight: 700, margin: 0 }}>
           {t.register}
         </h2>
-        <p style={{ color: "rgba(148, 163, 184, 0.6)", fontSize: "13px", marginTop: "4px" }}>
+        <p style={{ color: "var(--app-muted)", fontSize: "13px", marginTop: "4px" }}>
           {t.enterAccount}
         </p>
       </div>
@@ -80,7 +80,7 @@ export function RegisterPage() {
             {...register("email")}
           />
           {errors.email && (
-            <p style={{ color: "#f87171", fontSize: "12px" }}>{errors.email.message}</p>
+            <p style={{ color: "#dc2626", fontSize: "12px" }}>{errors.email.message}</p>
           )}
         </div>
 
@@ -97,7 +97,7 @@ export function RegisterPage() {
             />
             <button
               type="button"
-              style={{ color: "rgba(148, 163, 184, 0.5)" }}
+              style={{ color: "var(--app-dim)" }}
               className="absolute right-3 top-1/2 -translate-y-1/2 hover:text-slate-300 transition-colors"
               onClick={() => setShowPass((v) => !v)}
             >
@@ -105,7 +105,7 @@ export function RegisterPage() {
             </button>
           </div>
           {errors.password && (
-            <p style={{ color: "#f87171", fontSize: "12px" }}>{errors.password.message}</p>
+            <p style={{ color: "#dc2626", fontSize: "12px" }}>{errors.password.message}</p>
           )}
         </div>
 
@@ -120,7 +120,7 @@ export function RegisterPage() {
             {...register("confirmPassword")}
           />
           {errors.confirmPassword && (
-            <p style={{ color: "#f87171", fontSize: "12px" }}>{errors.confirmPassword.message}</p>
+            <p style={{ color: "#dc2626", fontSize: "12px" }}>{errors.confirmPassword.message}</p>
           )}
         </div>
 
@@ -130,7 +130,7 @@ export function RegisterPage() {
             border: "1px solid rgba(239, 68, 68, 0.2)",
             borderRadius: "8px",
             padding: "10px 12px",
-            color: "#f87171",
+            color: "#dc2626",
             fontSize: "13px",
           }}>
             {error}
@@ -166,11 +166,11 @@ export function RegisterPage() {
         </button>
       </form>
 
-      <p style={{ textAlign: "center", fontSize: "13px", color: "rgba(148, 163, 184, 0.5)" }}>
+      <p style={{ textAlign: "center", fontSize: "13px", color: "var(--app-muted)" }}>
         {t.haveAccount}{" "}
         <Link
           to="/login"
-          style={{ color: "#00f0ff", fontWeight: 600, textDecoration: "none" }}
+          style={{ color: "var(--app-teal)", fontWeight: 600, textDecoration: "none" }}
         >
           {t.login}
         </Link>

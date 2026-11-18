@@ -56,8 +56,8 @@ export function PracticePage() {
   const activeTopics = (topics ?? []).filter((tp) => !tp.isDemo);
 
   const MODES = [
-    { id: "exam", icon: Target, title: t.examMode, description: t.examModeDesc, color: "text-red-400", bg: "bg-red-950/20 border-red-900/30", badge: t.badgeOfficial, badgeColor: "bg-red-950/40 text-red-400" },
-    { id: "marathon", icon: Zap, title: t.marathon, description: t.marathonDesc, color: "text-amber-400", bg: "bg-amber-950/20 border-amber-900/30", badge: t.badgeUnlimited, badgeColor: "bg-amber-950/40 text-amber-400" },
+    { id: "exam", icon: Target, title: t.examMode, description: t.examModeDesc, color: "text-red-600 dark:text-red-400", bg: "bg-red-50 border-red-200 dark:bg-red-950/20 dark:border-red-900/30", badge: t.badgeOfficial, badgeColor: "bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400" },
+    { id: "marathon", icon: Zap, title: t.marathon, description: t.marathonDesc, color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-50 border-amber-200 dark:bg-amber-950/20 dark:border-amber-900/30", badge: t.badgeUnlimited, badgeColor: "bg-amber-100 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400" },
   ];
 
   return (

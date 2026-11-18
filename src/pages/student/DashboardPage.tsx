@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { progressApi } from "@/api/progress";
 import { attemptsApi } from "@/api/attempts";
 import { topicsApi, type TopicStudentDto } from "@/api/topics";
+import { biletsApi } from "@/api/bilets";
 import { subscriptionsApi } from "@/api/subscriptions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
@@ -85,10 +86,10 @@ function FontSizeButton() {
       <button
         onClick={() => setOpen((o) => !o)}
         title={t.fontSize}
-        style={{ height: 34, minWidth: 40, padding: "0 10px", borderRadius: 999, cursor: "pointer", background: "var(--app-surface-2)", border: "1px solid var(--app-line)", color: "var(--app-teal-light)", fontFamily: "inherit", display: "grid", placeItems: "center", lineHeight: 1 }}
+        style={{ height: 30, minWidth: 34, padding: "0 8px", borderRadius: 999, cursor: "pointer", background: "var(--app-surface-2)", border: "1px solid var(--app-line)", color: "var(--app-teal-light)", fontFamily: "inherit", display: "grid", placeItems: "center", lineHeight: 1 }}
       >
         <span style={{ fontWeight: 800, letterSpacing: "-.02em" }}>
-          <span style={{ fontSize: 16 }}>A</span><span style={{ fontSize: 11 }}>a</span>
+          <span style={{ fontSize: 14 }}>A</span><span style={{ fontSize: 10 }}>a</span>
         </span>
       </button>
       {open && (
@@ -145,6 +146,7 @@ export function DashboardPage() {
   const [starting, setStarting] = useState<string | null>(null);
   const [subModal, setSubModal] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
+  const [newQOpen, setNewQOpen] = useState(false);
   const [hoveredMode, setHoveredMode] = useState<string | null>(null);
   const showCustomMode = usePrefsStore((s) => s.showCustomMode);
   const [linkMode, setLinkMode] = useState<{ flowType: number; title: string } | null>(null);
@@ -155,14 +157,16 @@ export function DashboardPage() {
       const link = document.createElement("link");
       link.id = "dp-fonts";
       link.rel = "stylesheet";
-      link.href = "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap";
+      link.href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap";
       document.head.appendChild(link);
     }
   }, []);
 
   const { data: dashboard } = useQuery({ queryKey: ["dashboard"], queryFn: progressApi.dashboard });
   const { data: topics } = useQuery({ queryKey: ["topics-student"], queryFn: topicsApi.list });
+  const { data: bilets } = useQuery({ queryKey: ["bilets"], queryFn: biletsApi.list });
   const { data: mySubscription } = useQuery({ queryKey: ["my-subscription"], queryFn: subscriptionsApi.getMy });
+  const biletCount = bilets?.length ?? 0;
 
   const subDaysLeft = mySubscription?.expiresAt
     ? Math.ceil((new Date(mySubscription.expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24))
@@ -203,14 +207,15 @@ export function DashboardPage() {
 
   const MODES = [
     { id: "topics", icon: "/pravadrive-icon-mavzular.svg", title: t.modeTopics, desc: t.modeTopicsDesc, color: "#38bdf8", badge: t.badgeRecommend, action: () => navigate("/topics"), flowType: 2 },
-    { id: "bilets", icon: "/pravadrive-icon-biletlar.svg", title: t.modeBilets, desc: t.modeBiletsDesc, color: "#10b981", badge: t.badgeCount, action: () => navigate("/bilets"), flowType: 1 },
+    { id: "bilets", icon: "/pravadrive-icon-biletlar.svg", title: t.modeBilets, desc: t.modeBiletsDesc, color: "#10b981", badge: `${biletCount} ${t.biletsUnit}`, action: () => navigate("/bilets"), flowType: 1 },
     { id: "exam", icon: "/pravadrive-icon-imtihon.svg", title: t.modeExam, desc: t.examModeDesc, color: "#ef4444", badge: t.badgeOfficial, action: () => startFlow(4), flowType: 4 },
     { id: "marathon", icon: "/pravadrive-icon-marafon.svg", title: t.modeMarathon, desc: t.marathonDesc, color: "#f59e0b", badge: t.badgeUnlimited, action: () => startFlow(5), flowType: 5 },
     { id: "custom", icon: "/pravadrive-icon-ixtiyoriy.svg", title: t.modeCustom, desc: t.customTestDesc, color: "#8b5cf6", badge: t.badgeCustomizable, action: () => setCustomOpen(true), flowType: 3 },
+    { id: "newquestions", icon: "/pravadrive-icon-umumiy.svg", title: t.modeNewQuestions, desc: t.modeNewQuestionsDesc, color: "#14b8a6", badge: t.badgeNew, action: () => setNewQOpen(true), flowType: 7 },
   ];
 
   return (
-    <div className="dp-root -m-4 md:-m-6" style={{ minHeight: "100%", background: "var(--app-bg)", color: "var(--app-ink)", fontFamily: "'Manrope', system-ui, -apple-system, sans-serif", position: "relative", overflowX: "hidden" }}>
+    <div className="dp-root -m-4 md:-m-6" style={{ minHeight: "100%", background: "var(--app-bg)", color: "var(--app-ink)", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif", position: "relative", overflowX: "hidden" }}>
       <style>{CSS}</style>
 
       <div style={{ position: "absolute", top: -70, left: "50%", transform: "translateX(-50%)", width: 360, height: 260, borderRadius: "50%", background: "radial-gradient(closest-side,var(--app-glow),transparent 70%)", pointerEvents: "none", zIndex: 0 }} />
@@ -244,16 +249,16 @@ export function DashboardPage() {
         )}
 
         {/* Hello + streak + Obuna */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "6px 0 16px", animation: mounted ? "dp-fadeIn .5s ease" : "none" }}>
-          <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1.2 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap", margin: "6px 0 16px", animation: mounted ? "dp-fadeIn .5s ease" : "none" }}>
+          <h1 style={{ margin: 0, fontSize: isDesktop ? 24 : 20, fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1.2, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {t.hello}, {user?.firstName ?? user?.email?.split("@")[0]}
           </h1>
-          <div style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--app-amber)", background: "var(--app-amber-bg)", border: "1px solid var(--app-amber-line)", padding: "7px 12px", borderRadius: 999, fontSize: 13.5, fontWeight: 700, whiteSpace: "nowrap" }}>
+          <div style={{ marginLeft: "auto", display: "flex", gap: 7, alignItems: "center", flexShrink: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 5, color: "var(--app-amber)", background: "var(--app-amber-bg)", border: "1px solid var(--app-amber-line)", padding: "5px 10px", borderRadius: 999, fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap" }}>
               🔥 {streak} {t.days}
             </div>
-            <button onClick={() => navigate("/subscription")} style={{ display: "flex", alignItems: "center", gap: 6, height: 34, padding: "0 12px", borderRadius: 999, cursor: "pointer", background: "var(--app-surface-2)", border: "1px solid var(--app-line)", color: "var(--app-teal-light)", fontSize: 14, fontWeight: 600, fontFamily: "inherit" }}>
-              <img src="/pravadrive-icon-obuna.svg" alt="" style={{ width: 15, height: 15 }} />
+            <button onClick={() => navigate("/subscription")} style={{ display: "flex", alignItems: "center", gap: 5, height: 30, padding: "0 10px", borderRadius: 999, cursor: "pointer", background: "var(--app-surface-2)", border: "1px solid var(--app-line)", color: "var(--app-teal-light)", fontSize: 13, fontWeight: 600, fontFamily: "inherit", whiteSpace: "nowrap" }}>
+              <img src="/pravadrive-icon-obuna.svg" alt="" style={{ width: 14, height: 14 }} />
               {t.subscription}
             </button>
             {!isDesktop && <FontSizeButton />}
@@ -272,9 +277,6 @@ export function DashboardPage() {
                 <div style={{ position: "absolute", inset: 0, width: `${examPrediction}%`, borderRadius: 7, background: "linear-gradient(90deg,var(--app-teal-light),var(--app-teal) 45%,var(--app-blue))", transition: "width 1.1s cubic-bezier(.22,.9,.3,1)" }}>
                   <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg,var(--app-track-dash) 0 10px,transparent 10px 26px)", opacity: .55 }} />
                 </div>
-              </div>
-              <div style={{ fontSize: 15.5, color: "var(--app-muted)", fontWeight: 500 }}>
-                {examPrediction >= 80 ? t.readinessGreat : examPrediction >= 60 ? t.readinessGood : t.readinessNeedMore}
               </div>
             </div>
             <div style={{ position: "relative", flex: "none", width: 154, height: 154, display: "grid", placeItems: "center" }}>
@@ -296,10 +298,9 @@ export function DashboardPage() {
           const total = dashboard?.totalQuestions ?? 0;
           const mastered = dashboard?.masteredQuestions ?? 0;
           const mPct = total > 0 ? Math.round((mastered / total) * 100) : 0;
-          const errCnt = dashboard?.errorQuestionsCount ?? 0;
           const cardBase = { background: "var(--app-surface)", border: "1px solid var(--app-line)", borderRadius: 16 } as const;
           return (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.35fr 1.35fr", gap: 14, marginTop: 16, animation: mounted ? "dp-slideUp .5s ease .05s both" : "none" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.35fr", gap: 14, marginTop: 16, animation: mounted ? "dp-slideUp .5s ease .05s both" : "none" }}>
               <div style={{ ...cardBase, padding: "18px 18px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                 <div style={{ fontSize: 34, fontWeight: 800, letterSpacing: "-.03em", color: "var(--app-ink)", fontFamily: "'JetBrains Mono', monospace", lineHeight: 1 }}>
                   <AnimatedNumber value={totalAnswered} />
@@ -324,42 +325,15 @@ export function DashboardPage() {
                   <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: 13, fontWeight: 700, color: "var(--app-teal-light)", fontFamily: "'JetBrains Mono', monospace" }}>{mPct}%</div>
                 </div>
               </div>
-              <div onClick={startMistakes} style={{ display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 16, cursor: "pointer", background: "var(--app-amber-bg)", border: "1px solid var(--app-amber-line)" }}>
-                <div style={{ width: 42, height: 42, flex: "none", borderRadius: 12, display: "grid", placeItems: "center", background: "var(--app-amber-bg)", color: "var(--app-amber)" }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 4.3 2.6 17.5A1.6 1.6 0 0 0 4 20h16a1.6 1.6 0 0 0 1.4-2.5L13.7 4.3a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 16.6h.01" /></svg>
-                </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 16.5, fontWeight: 700, color: "var(--app-ink)" }}>{t.mistakesTitle}</div>
-                  <div style={{ marginTop: 3, fontSize: 13.5, color: "var(--app-amber-text)", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    {errCnt > 0 ? t.mistakesSub.replace("{count}", String(errCnt)) : t.mistakesEmpty}
-                  </div>
-                </div>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a7a55" strokeWidth={2} strokeLinecap="round" style={{ flex: "none" }}><path d="m9 6 6 6-6 6" /></svg>
-              </div>
             </div>
           );
         })()}
 
         {/* Modes grid (Mavzular/Biletlar featured) */}
-        <h2 style={{ margin: "26px 0 14px", fontSize: 19, fontWeight: 700, letterSpacing: "-.01em", color: "var(--app-ink)" }}>{t.testModes}</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, animation: mounted ? "dp-slideUp .5s ease .1s both" : "none" }}>
-          {MODES.filter((m) => m.id !== "exam").map((mode, i) => {
-            const featured = i < 2;
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 22, animation: mounted ? "dp-slideUp .5s ease .1s both" : "none" }}>
+          {MODES.filter((m) => m.id !== "exam").map((mode) => {
             const hovered = hoveredMode === mode.id;
             const canLink = isTeacher && mode.id !== "topics" && mode.id !== "bilets";
-            if (featured) {
-              return (
-                <div key={mode.id} onMouseEnter={() => setHoveredMode(mode.id)} onMouseLeave={() => setHoveredMode(null)} onClick={() => { if (!starting) mode.action(); }}
-                  style={{ position: "relative", overflow: "hidden", minHeight: 152, padding: "24px 26px", borderRadius: 18, cursor: starting ? "wait" : "pointer", background: hovered ? `linear-gradient(135deg,${mode.color}26,var(--app-surface-2))` : `linear-gradient(135deg,${mode.color}14,var(--app-surface))`, border: `1px solid ${hovered ? mode.color + "55" : "var(--app-line)"}`, transition: "all .25s ease" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-                    <span style={{ fontSize: 27, fontWeight: 800, color: "var(--app-ink)", letterSpacing: "-.02em" }}>{mode.title}</span>
-                    <span style={{ fontSize: 11.5, fontWeight: 700, padding: "3px 10px", borderRadius: 100, background: `${mode.color}22`, color: mode.color, textTransform: "uppercase", whiteSpace: "nowrap" }}>{mode.badge}</span>
-                  </div>
-                  <img src={mode.icon} alt="" style={{ position: "absolute", right: 20, bottom: 16, width: 82, height: 82, opacity: .92, filter: `drop-shadow(0 10px 22px ${mode.color}66)` }} />
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={hovered ? mode.color : "var(--app-dim)"} strokeWidth={2} strokeLinecap="round" style={{ position: "absolute", top: 24, right: 24, transition: "stroke .25s" }}><path d="m9 6 6 6-6 6" /></svg>
-                </div>
-              );
-            }
             return (
               <div key={mode.id} onMouseEnter={() => setHoveredMode(mode.id)} onMouseLeave={() => setHoveredMode(null)} onClick={() => { if (!starting) mode.action(); }}
                 style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 72, padding: "12px 16px", borderRadius: 16, cursor: starting ? "wait" : "pointer", background: hovered ? "var(--app-surface-2)" : "var(--app-surface)", border: `1px solid ${hovered ? mode.color + "40" : "var(--app-line)"}`, transition: "all .25s ease" }}>
@@ -377,6 +351,19 @@ export function DashboardPage() {
               </div>
             );
           })}
+          {/* Xatolar ustida ishlash — compact card in the same grid, next to Yangi savollar */}
+          <div onClick={startMistakes} style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 72, padding: "12px 16px", borderRadius: 16, cursor: "pointer", background: "var(--app-amber-bg)", border: "1px solid var(--app-amber-line)" }}>
+            <div style={{ width: 46, height: 46, flex: "none", borderRadius: 13, display: "grid", placeItems: "center", background: "var(--app-amber-bg)", color: "var(--app-amber)" }}>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 4.3 2.6 17.5A1.6 1.6 0 0 0 4 20h16a1.6 1.6 0 0 0 1.4-2.5L13.7 4.3a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 16.6h.01" /></svg>
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 18, fontWeight: 700, color: "var(--app-ink)", letterSpacing: "-.01em" }}>{t.mistakesTitle}</div>
+              <div style={{ marginTop: 2, fontSize: 12.5, color: "var(--app-amber-text)", fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {(dashboard?.errorQuestionsCount ?? 0) > 0 ? t.mistakesSub.replace("{count}", String(dashboard?.errorQuestionsCount ?? 0)) : t.mistakesEmpty}
+              </div>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a7a55" strokeWidth={2} strokeLinecap="round" style={{ flex: "none" }}><path d="m9 6 6 6-6 6" /></svg>
+          </div>
         </div>
 
         {/* Foydali — desktop only (mobile reaches it via the bottom nav tab) */}
@@ -412,17 +399,13 @@ export function DashboardPage() {
               <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg,var(--app-track-dash) 0 10px,transparent 10px 26px)", opacity: .55 }} />
             </div>
           </div>
-          <div style={{ fontSize: 15.5, color: "var(--app-muted)", fontWeight: 500 }}>
-            {examPrediction >= 80 ? t.readinessGreat : examPrediction >= 60 ? t.readinessGood : t.readinessNeedMore}
-          </div>
           <button disabled={!!starting} onClick={() => startFlow(4)} style={{ marginTop: 16, width: "100%", minHeight: 54, display: "flex", alignItems: "center", justifyContent: "center", gap: 9, border: 0, borderRadius: 14, cursor: starting ? "wait" : "pointer", background: "linear-gradient(92deg,var(--app-teal),var(--app-blue))", color: "var(--app-cta-ink)", fontSize: 17.5, fontWeight: 800, letterSpacing: "-.01em", fontFamily: "inherit", boxShadow: "var(--app-cta-shadow)", opacity: starting === "4" ? 0.7 : 1 }}>
             ⚡ {starting === "4" ? t.loading : t.startExam}
           </button>
         </section>
 
         {/* Mashq rejimlari */}
-        <h2 style={{ margin: "24px 0 12px", fontSize: 17.5, fontWeight: 700, letterSpacing: "-.01em", color: "var(--app-ink)" }}>{t.testModes}</h2>
-        <div className="dp-modes" style={{ animation: mounted ? "dp-slideUp .5s ease .1s both" : "none" }}>
+        <div className="dp-modes" style={{ marginTop: 16, animation: mounted ? "dp-slideUp .5s ease .1s both" : "none" }}>
           {MODES.filter((m) => m.id !== "exam" && (m.id !== "custom" || showCustomMode)).map((mode) => {
             const hovered = hoveredMode === mode.id;
             const canLink = isTeacher && mode.id !== "topics" && mode.id !== "bilets";
@@ -502,6 +485,14 @@ export function DashboardPage() {
         isStarting={starting === "3"}
       />
 
+      {/* New questions dialog */}
+      <NewQuestionsDialog
+        open={newQOpen}
+        onClose={() => setNewQOpen(false)}
+        onStart={(count) => { setNewQOpen(false); startFlow(7, { questionCount: count }); }}
+        isStarting={starting === "7"}
+      />
+
       {/* Subscription modal */}
       {subModal && (
         <div style={{ position: "fixed", inset: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }} onClick={() => setSubModal(false)}>
@@ -565,6 +556,34 @@ function CustomTestDialog({ open, onClose, topics, onStart, isStarting }: {
           <Button variant="outline" onClick={onClose}>{t.cancel}</Button>
           <Button onClick={() => onStart(effectiveTopics, count)} disabled={isStarting}>{isStarting ? t.loading : t.start}</Button>
         </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function NewQuestionsDialog({ open, onClose, onStart, isStarting }: {
+  open: boolean; onClose: () => void; onStart: (count: number) => void; isStarting: boolean;
+}) {
+  const t = useTranslation();
+  const options = [20, 40, 50, 100];
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent className="max-w-sm">
+        <DialogHeader><DialogTitle>{t.modeNewQuestions}</DialogTitle></DialogHeader>
+        <p className="text-sm text-muted-foreground -mt-1">{t.newQuestionsPick}</p>
+        <div className="grid grid-cols-2 gap-3 py-2">
+          {options.map((n) => (
+            <button
+              key={n}
+              disabled={isStarting}
+              onClick={() => onStart(n)}
+              className="rounded-xl border-2 border-border py-5 text-center font-bold text-2xl transition-colors hover:border-primary hover:bg-primary/5 disabled:opacity-50"
+            >
+              {n}
+              <span className="block text-xs font-medium text-muted-foreground mt-1">{t.newQuestionsUnit}</span>
+            </button>
+          ))}
+        </div>
       </DialogContent>
     </Dialog>
   );

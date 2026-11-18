@@ -492,7 +492,7 @@ function QuestionPicker({
                         <div
                           key={a.id}
                           className={`flex items-center gap-1 rounded px-1.5 py-0.5 text-xs ${a.isCorrect
-                              ? "bg-emerald-950/30 text-emerald-400 border border-emerald-800/30"
+                              ? "bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30"
                               : "text-muted-foreground"
                             }`}
                         >
