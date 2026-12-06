@@ -1,6 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { Settings, LogOut, GraduationCap } from "lucide-react";
+import { Settings, LogOut, GraduationCap, Sun, Moon } from "lucide-react";
 import { useAuthStore } from "@/store/auth";
 import { authApi } from "@/api/auth";
 import { useTranslation } from "@/lib/i18n";
@@ -27,6 +27,7 @@ export function StudentTopBar() {
   const t = useTranslation();
   const { lang, setLang } = useLanguageStore();
   const theme = usePrefsStore((s) => s.theme);
+  const setTheme = usePrefsStore((s) => s.setTheme);
   const logo = theme === "dark" ? "/pravadrive-logo-horizontal.svg" : "/pravadrive-logo-horizontal-light.svg";
 
   const [menuOpen, setMenuOpen] = useState(false);
@@ -70,13 +71,23 @@ export function StudentTopBar() {
         </NavLink>
 
         <div className="ml-auto flex items-center gap-2.5">
-          <button
-            onClick={() => navigate("/subscription")}
-            style={{ display: "flex", alignItems: "center", gap: 6, height: 36, padding: "0 14px", borderRadius: 999, background: "var(--app-surface-2)", border: "1px solid var(--app-line)", color: "var(--app-teal-light)", fontSize: 13.5, fontWeight: 600, fontFamily: "inherit", cursor: "pointer", whiteSpace: "nowrap" }}
-          >
-            <img src="/pravadrive-icon-obuna.svg" alt="" style={{ width: 15, height: 15 }} />
-            {t.subscription}
-          </button>
+          {/* Theme toggle — Yorug' / Tungi */}
+          <div style={{ display: "flex", gap: 2, padding: 3, borderRadius: 999, background: "var(--app-surface-2)", border: "1px solid var(--app-line)" }}>
+            <button
+              onClick={() => setTheme("light")}
+              title={t.themeLight}
+              style={{ border: "none", cursor: "pointer", borderRadius: 999, padding: "6px 10px", display: "grid", placeItems: "center", background: theme !== "dark" ? "var(--app-teal)" : "transparent", color: theme !== "dark" ? "var(--app-cta-ink)" : "var(--app-muted)" }}
+            >
+              <Sun className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => setTheme("dark")}
+              title={t.themeDark}
+              style={{ border: "none", cursor: "pointer", borderRadius: 999, padding: "6px 10px", display: "grid", placeItems: "center", background: theme === "dark" ? "var(--app-teal)" : "transparent", color: theme === "dark" ? "var(--app-cta-ink)" : "var(--app-muted)" }}
+            >
+              <Moon className="h-4 w-4" />
+            </button>
+          </div>
 
           <FontSizeButton />
 
