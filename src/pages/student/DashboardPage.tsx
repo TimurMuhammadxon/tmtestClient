@@ -347,7 +347,6 @@ export function DashboardPage() {
                 </div>
                 <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <span style={{ fontSize: 20, fontWeight: 700, color: "var(--app-ink)", letterSpacing: "-.01em" }}>{mode.title}</span>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 100, background: `${mode.color}1e`, color: mode.color, textTransform: "uppercase", flexShrink: 0, whiteSpace: "nowrap" }}>{mode.badge}</span>
                 </div>
                 {canLink && (
                   <button onClick={(e) => { e.stopPropagation(); setLinkMode({ flowType: mode.flowType, title: mode.title }); }} style={{ width: 30, height: 30, flex: "none", borderRadius: 8, border: "1px solid var(--app-line)", background: "var(--app-surface-2)", cursor: "pointer", color: "var(--app-muted)", display: "grid", placeItems: "center", fontSize: 13 }} title={t.createLink}>🔗</button>
@@ -433,7 +432,6 @@ export function DashboardPage() {
                 </div>
                 <div style={{ flex: 1, minWidth: 0, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <span style={{ fontSize: 20, fontWeight: 700, color: "var(--app-ink)", letterSpacing: "-.01em" }}>{mode.title}</span>
-                  <span style={{ fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 100, background: `${mode.color}1e`, color: mode.color, textTransform: "uppercase", flexShrink: 0, whiteSpace: "nowrap" }}>{mode.badge}</span>
                 </div>
                 {canLink && (
                   <button
