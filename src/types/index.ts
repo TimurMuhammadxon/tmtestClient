@@ -6,6 +6,7 @@ export interface AuthUser {
   role: Role;
   firstName?: string;
   lastName?: string;
+  phone?: string;
 }
 
 export interface AuthResponse {

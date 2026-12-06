@@ -22,6 +22,7 @@ function parseUser(token: string): AuthUser | null {
     role: payload["http://schemas.microsoft.com/ws/2008/06/identity/claims/role"] as AuthUser["role"],
     firstName: payload.given_name,
     lastName: payload.family_name,
+    phone: payload.phone_number,
   };
 }
 

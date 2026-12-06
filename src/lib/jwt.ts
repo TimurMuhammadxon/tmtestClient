@@ -5,6 +5,7 @@ export interface JwtPayload {
   exp: number;
   given_name?: string;
   family_name?: string;
+  phone_number?: string;
   "http://schemas.microsoft.com/ws/2008/06/identity/claims/role": string;
 }
 

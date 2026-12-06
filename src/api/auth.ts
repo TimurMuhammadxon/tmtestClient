@@ -17,6 +17,12 @@ export const authApi = {
   telegramLogin: (initData: string) =>
     api.post<AuthResponse>("/auth/telegram", { initData }).then((r) => r.data),
 
+  requestPhoneCode: (phone: string) =>
+    api.post("/auth/phone/request-code", { phone }),
+
+  verifyPhoneCode: (phone: string, code: string) =>
+    api.post<AuthResponse>("/auth/phone/verify-code", { phone, code }).then((r) => r.data),
+
   googleLogin: (idToken: string) =>
     api.post<AuthResponse>("/auth/google", { idToken }).then((r) => r.data),
 };
