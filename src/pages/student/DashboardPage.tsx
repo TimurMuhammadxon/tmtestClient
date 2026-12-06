@@ -228,7 +228,12 @@ export function DashboardPage() {
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <span style={{ fontSize: 20 }}>🎁</span>
               <span style={{ fontSize: 14, color: "var(--app-teal)", fontWeight: 500 }}>
-                {t.trialActive} · {t.trialHoursLeft.replace("{hours}", String(Math.max(0, Math.ceil((new Date(mySubscription.expiresAt).getTime() - Date.now()) / 3600000))))}
+                {t.trialActive} · {(() => {
+                  const msLeft = Math.max(0, new Date(mySubscription.expiresAt).getTime() - Date.now());
+                  return msLeft >= 86400000
+                    ? t.trialDaysLeft.replace("{days}", String(Math.ceil(msLeft / 86400000)))
+                    : t.trialHoursLeft.replace("{hours}", String(Math.ceil(msLeft / 3600000)));
+                })()}
               </span>
             </div>
             <span style={{ fontSize: 13, color: "var(--app-muted)", whiteSpace: "nowrap" }}>{t.subscription} →</span>
