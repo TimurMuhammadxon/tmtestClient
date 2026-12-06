@@ -54,7 +54,7 @@ export function StudentTopBar() {
         <img
           src={logo}
           alt="pravadrive"
-          style={{ height: 34, width: "auto", cursor: "pointer" }}
+          style={{ height: 44, width: "auto", cursor: "pointer" }}
           onClick={() => navigate("/dashboard")}
         />
 
