@@ -24,6 +24,7 @@ const menuItem: React.CSSProperties = {
 export function StudentTopBar() {
   const navigate = useNavigate();
   const { user, clearAuth, refreshToken } = useAuthStore();
+  const isAuthed = !!user;
   const t = useTranslation();
   const { lang, setLang } = useLanguageStore();
   const theme = usePrefsStore((s) => s.theme);
@@ -58,17 +59,19 @@ export function StudentTopBar() {
           onClick={() => navigate("/dashboard")}
         />
 
-        <NavLink
-          to="/progress"
-          className="ml-2 rounded-lg text-sm font-semibold transition-colors"
-          style={({ isActive }) => ({
-            padding: "8px 14px",
-            background: isActive ? "hsl(var(--primary) / 0.12)" : "transparent",
-            color: isActive ? "var(--app-teal-light)" : "var(--app-muted)",
-          })}
-        >
-          {t.statistics}
-        </NavLink>
+        {isAuthed && (
+          <NavLink
+            to="/progress"
+            className="ml-2 rounded-lg text-sm font-semibold transition-colors"
+            style={({ isActive }) => ({
+              padding: "8px 14px",
+              background: isActive ? "hsl(var(--primary) / 0.12)" : "transparent",
+              color: isActive ? "var(--app-teal-light)" : "var(--app-muted)",
+            })}
+          >
+            {t.statistics}
+          </NavLink>
+        )}
 
         <div className="ml-auto flex items-center gap-2.5">
           {/* Theme toggle — Yorug' / Tungi */}
@@ -103,6 +106,7 @@ export function StudentTopBar() {
             ))}
           </div>
 
+          {isAuthed ? (
           <div style={{ position: "relative" }}>
             <button
               onClick={() => setMenuOpen((o) => !o)}
@@ -131,6 +135,14 @@ export function StudentTopBar() {
               </>
             )}
           </div>
+          ) : (
+            <button
+              onClick={() => navigate("/login")}
+              style={{ display: "flex", alignItems: "center", gap: 6, height: 38, padding: "0 20px", borderRadius: 999, border: 0, cursor: "pointer", fontFamily: "inherit", fontSize: 14, fontWeight: 800, color: "var(--app-cta-ink)", background: "linear-gradient(92deg,var(--app-teal),var(--app-blue))", boxShadow: "var(--app-cta-shadow)", whiteSpace: "nowrap" }}
+            >
+              → {t.login}
+            </button>
+          )}
         </div>
       </header>
 

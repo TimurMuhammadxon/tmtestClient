@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Outlet } from "react-router-dom";
 import { PageLoader } from "@/components/shared/LoadingSpinner";
 import { AuthLayout } from "@/layouts/AuthLayout";
 import { AppLayout } from "@/layouts/AppLayout";
@@ -27,16 +27,11 @@ const RoadSignsPage = lazy(() => import("@/pages/student/RoadSignsPage").then((m
 import { AvtomaktablarPage } from "@/pages/student/AvtomaktablarPage";
 import { ProfilePage } from "@/pages/student/ProfilePage";
 import { TestLinkPublicPage } from "@/pages/public/TestLinkPublicPage";
-import { LandingPage } from "@/pages/public/LandingPage";
 import { UsersPage } from "@/pages/admin/UsersPage";
 const AdminRoadSignsPage = lazy(() => import("@/pages/admin/RoadSignsPage").then((m) => ({ default: m.RoadSignsPage })));
 import { PaymentsPage } from "@/pages/admin/PaymentsPage";
 
 export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <LandingPage />,
-  },
   {
     path: "/t/:code",
     element: <TestLinkPublicPage />,
@@ -49,15 +44,21 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    element: (
-      <ProtectedRoute>
-        <AppLayout />
-      </ProtectedRoute>
-    ),
+    element: <AppLayout />,
     children: [
+      // Public (guests allowed): dashboard shell + Foydali
+      { path: "/", element: <DashboardPage /> },
       { path: "/dashboard", element: <DashboardPage /> },
       { path: "/foydali", element: <Suspense fallback={<PageLoader />}><FoydaliPage /></Suspense> },
       { path: "/foydali/yol-belgilari", element: <Suspense fallback={<PageLoader />}><RoadSignsPage /></Suspense> },
+      // Everything below requires login
+      {
+        element: (
+          <ProtectedRoute>
+            <Outlet />
+          </ProtectedRoute>
+        ),
+        children: [
       { path: "/avtomaktablar", element: <AvtomaktablarPage /> },
       { path: "/profil", element: <ProfilePage /> },
       { path: "/bilets", element: <BiletsPage /> },
@@ -145,6 +146,8 @@ export const router = createBrowserRouter([
             <PaymentsPage />
           </ProtectedRoute>
         ),
+      },
+        ],
       },
     ],
   },

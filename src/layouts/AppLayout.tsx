@@ -13,7 +13,9 @@ export function AppLayout() {
   const navigate = useNavigate();
   const fontScale = usePrefsStore((s) => s.fontScale);
   const isAttempt = location.pathname.startsWith("/attempts/");
-  const isStudent = useAuthStore((s) => s.user?.role) === "Student";
+  const role = useAuthStore((s) => s.user?.role);
+  // Staff get the left sidebar; students AND guests get the top bar.
+  const isStaff = !!role && ["Teacher", "Admin", "SuperAdmin", "Owner"].includes(role);
 
   // Telegram back-button behaviour: on inner pages the hardware/Telegram back
   // navigates one step back (toward the dashboard) instead of closing the app;
@@ -25,7 +27,7 @@ export function AppLayout() {
     // entry points, so gate on platform instead.
     if (!tg?.BackButton || !tg.platform || tg.platform === "unknown") return;
 
-    if (location.pathname === "/dashboard") {
+    if (location.pathname === "/dashboard" || location.pathname === "/") {
       tg.BackButton.hide();
       tg.enableClosingConfirmation?.();
       return;
@@ -38,10 +40,19 @@ export function AppLayout() {
     return () => tg.BackButton?.offClick(goBack);
   }, [location.pathname, navigate]);
 
+  // Telegram deep-link: opening via a test-link (start_param) → go to that link once.
+  useEffect(() => {
+    const sp = window.Telegram?.WebApp?.initDataUnsafe?.start_param;
+    if (sp && !sessionStorage.getItem("tg_start_handled")) {
+      sessionStorage.setItem("tg_start_handled", "1");
+      navigate(`/t/${sp}`, { replace: true });
+    }
+  }, [navigate]);
+
   return (
     <div className="flex h-screen bg-background overflow-hidden">
-      {/* Desktop sidebar — hidden during test and for students (they get a top bar) */}
-      {!isAttempt && !isStudent && (
+      {/* Desktop sidebar — staff only (students & guests get a top bar) */}
+      {!isAttempt && isStaff && (
         <div className="hidden md:flex flex-shrink-0">
           <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
         </div>
@@ -49,8 +60,8 @@ export function AppLayout() {
 
       {/* Main column */}
       <div className="flex flex-col flex-1 min-w-0 overflow-hidden">
-        {/* Desktop student top bar — replaces the sidebar on wide screens */}
-        {!isAttempt && isStudent && (
+        {/* Desktop top bar for students & guests — replaces the sidebar */}
+        {!isAttempt && !isStaff && (
           <div className="hidden md:block flex-shrink-0">
             <StudentTopBar />
           </div>

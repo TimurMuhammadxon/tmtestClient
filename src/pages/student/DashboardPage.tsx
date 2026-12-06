@@ -139,6 +139,7 @@ export function DashboardPage() {
   const t = useTranslation();
   const isDesktop = useIsDesktop();
   const isTeacher = !!(user && ["Teacher", "Admin", "SuperAdmin", "Owner"].includes(user.role));
+  const isAuthed = !!user;
 
   const needsProfile = !user?.firstName;
   const [profileDismissed, setProfileDismissed] = useState(false);
@@ -162,10 +163,10 @@ export function DashboardPage() {
     }
   }, []);
 
-  const { data: dashboard } = useQuery({ queryKey: ["dashboard"], queryFn: progressApi.dashboard });
-  const { data: topics } = useQuery({ queryKey: ["topics-student"], queryFn: topicsApi.list });
-  const { data: bilets } = useQuery({ queryKey: ["bilets"], queryFn: biletsApi.list });
-  const { data: mySubscription } = useQuery({ queryKey: ["my-subscription"], queryFn: subscriptionsApi.getMy });
+  const { data: dashboard } = useQuery({ queryKey: ["dashboard"], queryFn: progressApi.dashboard, enabled: isAuthed });
+  const { data: topics } = useQuery({ queryKey: ["topics-student"], queryFn: topicsApi.list, enabled: isAuthed });
+  const { data: bilets } = useQuery({ queryKey: ["bilets"], queryFn: biletsApi.list, enabled: isAuthed });
+  const { data: mySubscription } = useQuery({ queryKey: ["my-subscription"], queryFn: subscriptionsApi.getMy, enabled: isAuthed });
   const biletCount = bilets?.length ?? 0;
 
   const subDaysLeft = mySubscription?.expiresAt
@@ -188,6 +189,12 @@ export function DashboardPage() {
         toast({ variant: "destructive", title: msg ?? t.testFailed });
       }
     } finally { setStarting(null); }
+  };
+
+  // Guests can see the mode cards but any action sends them to login.
+  const openMode = (action: () => void) => {
+    if (!isAuthed) { navigate("/login"); return; }
+    if (!starting) action();
   };
 
   const startMistakes = () => {
@@ -253,7 +260,8 @@ export function DashboardPage() {
           </div>
         )}
 
-        {/* Hello + streak + Obuna */}
+        {/* Hello + streak + Obuna (hidden for guests) */}
+        {isAuthed && (
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "nowrap", margin: "6px 0 16px", animation: mounted ? "dp-fadeIn .5s ease" : "none" }}>
           <h1 style={{ margin: 0, fontSize: isDesktop ? 24 : 20, fontWeight: 800, letterSpacing: "-.03em", lineHeight: 1.2, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {t.hello}, {user?.firstName ?? user?.email?.split("@")[0]}
@@ -269,10 +277,25 @@ export function DashboardPage() {
             {!isDesktop && <FontSizeButton />}
           </div>
         </div>
+        )}
+
+        {/* Guest CTA — prompts login */}
+        {!isAuthed && (
+          <div onClick={() => navigate("/login")} style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 14, padding: "16px 18px", borderRadius: 16, margin: "6px 0 16px", background: "var(--app-glow)", border: "1px solid var(--app-line)", animation: mounted ? "dp-fadeIn .5s ease" : "none" }}>
+            <span style={{ fontSize: 26 }}>🔐</span>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--app-ink)" }}>{t.guestCtaTitle}</div>
+              <div style={{ fontSize: 13, color: "var(--app-muted)" }}>{t.guestCtaSub}</div>
+            </div>
+            <span style={{ flex: "none", display: "flex", alignItems: "center", gap: 6, height: 38, padding: "0 18px", borderRadius: 999, background: "linear-gradient(92deg,var(--app-teal),var(--app-blue))", color: "var(--app-cta-ink)", fontSize: 14, fontWeight: 800, whiteSpace: "nowrap" }}>→ {t.login}</span>
+          </div>
+        )}
 
         {isDesktop ? (
         <>
         {/* ===================== DESKTOP ===================== */}
+        {/* Personal blocks (hero + stats) — hidden for guests */}
+        {isAuthed && (<>
         {/* Hero — readiness (compact: label + % inline, thin bar, full-width CTA) */}
         <section style={{ background: "var(--app-hero-grad)", border: "1px solid var(--app-line)", borderRadius: 20, padding: "16px 22px", animation: mounted ? "dp-slideUp .5s ease both" : "none" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
@@ -326,6 +349,7 @@ export function DashboardPage() {
             </div>
           );
         })()}
+        </>)}
 
         {/* Modes grid (Mavzular/Biletlar featured) */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginTop: 22, animation: mounted ? "dp-slideUp .5s ease .1s both" : "none" }}>
@@ -333,7 +357,7 @@ export function DashboardPage() {
             const hovered = hoveredMode === mode.id;
             const canLink = isTeacher && mode.id !== "topics" && mode.id !== "bilets";
             return (
-              <div key={mode.id} onMouseEnter={() => setHoveredMode(mode.id)} onMouseLeave={() => setHoveredMode(null)} onClick={() => { if (!starting) mode.action(); }}
+              <div key={mode.id} onMouseEnter={() => setHoveredMode(mode.id)} onMouseLeave={() => setHoveredMode(null)} onClick={() => openMode(mode.action)}
                 style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 72, padding: "12px 16px", borderRadius: 16, cursor: starting ? "wait" : "pointer", background: hovered ? "var(--app-surface-2)" : "var(--app-surface)", border: `1px solid ${hovered ? mode.color + "40" : "var(--app-line)"}`, transition: "all .25s ease" }}>
                 <div style={{ width: 46, height: 46, flex: "none", borderRadius: 13, display: "grid", placeItems: "center", background: `linear-gradient(135deg,${mode.color}22,${mode.color}10)`, border: `1px solid ${mode.color}30` }}>
                   <img src={mode.icon} alt="" style={{ width: 26, height: 26 }} />
@@ -348,7 +372,8 @@ export function DashboardPage() {
               </div>
             );
           })}
-          {/* Xatolar ustida ishlash — compact card in the same grid, next to Yangi savollar */}
+          {/* Xatolar ustida ishlash — hidden for guests */}
+          {isAuthed && (
           <div onClick={startMistakes} style={{ display: "flex", alignItems: "center", gap: 14, minHeight: 72, padding: "12px 16px", borderRadius: 16, cursor: "pointer", background: "var(--app-amber-bg)", border: "1px solid var(--app-amber-line)" }}>
             <div style={{ width: 46, height: 46, flex: "none", borderRadius: 13, display: "grid", placeItems: "center", background: "var(--app-amber-bg)", color: "var(--app-amber)" }}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round"><path d="M10.3 4.3 2.6 17.5A1.6 1.6 0 0 0 4 20h16a1.6 1.6 0 0 0 1.4-2.5L13.7 4.3a2 2 0 0 0-3.4 0z" /><path d="M12 9.5v4M12 16.6h.01" /></svg>
@@ -361,6 +386,7 @@ export function DashboardPage() {
             </div>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a7a55" strokeWidth={2} strokeLinecap="round" style={{ flex: "none" }}><path d="m9 6 6 6-6 6" /></svg>
           </div>
+          )}
         </div>
 
         {/* Foydali — desktop only (mobile reaches it via the bottom nav tab) */}
@@ -383,7 +409,8 @@ export function DashboardPage() {
         ) : (
         <>
         {/* ===================== MOBILE ===================== */}
-        {/* Hero — readiness */}
+        {/* Hero — readiness (hidden for guests) */}
+        {isAuthed && (
         <section style={{ background: "var(--app-hero-grad)", border: "1px solid var(--app-line)", borderRadius: 20, padding: "20px 20px 18px", position: "relative", overflow: "hidden", animation: mounted ? "dp-slideUp .5s ease both" : "none" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
             <span style={{ fontSize: 16, color: "var(--app-muted)", fontWeight: 600 }}>{t.examReadiness}</span>
@@ -400,6 +427,7 @@ export function DashboardPage() {
             ⚡ {starting === "4" ? t.loading : t.startExam}
           </button>
         </section>
+        )}
 
         {/* Mashq rejimlari */}
         <div className="dp-modes" style={{ marginTop: 16, animation: mounted ? "dp-slideUp .5s ease .1s both" : "none" }}>
@@ -411,7 +439,7 @@ export function DashboardPage() {
                 key={mode.id}
                 onMouseEnter={() => setHoveredMode(mode.id)}
                 onMouseLeave={() => setHoveredMode(null)}
-                onClick={() => { if (!starting) mode.action(); }}
+                onClick={() => openMode(mode.action)}
                 style={{
                   display: "flex", alignItems: "center", gap: 14, minHeight: 70,
                   padding: "12px 14px", borderRadius: 16, cursor: starting ? "wait" : "pointer",
@@ -439,8 +467,8 @@ export function DashboardPage() {
           })}
         </div>
 
-        {/* Xatolar ustida ishlash */}
-        {(() => {
+        {/* Xatolar ustida ishlash (hidden for guests) */}
+        {isAuthed && (() => {
           const cnt = dashboard?.errorQuestionsCount ?? 0;
           return (
             <div onClick={startMistakes} style={{ marginTop: 14, display: "flex", alignItems: "center", gap: 14, padding: 14, borderRadius: 16, cursor: "pointer", background: "var(--app-amber-bg)", border: "1px solid var(--app-amber-line)", animation: mounted ? "dp-slideUp .5s ease .12s both" : "none" }}>
@@ -463,7 +491,7 @@ export function DashboardPage() {
       </div>
 
       {/* Complete profile modal */}
-      {needsProfile && !profileDismissed && (
+      {isAuthed && needsProfile && !profileDismissed && (
         <CompleteProfileModal onClose={() => setProfileDismissed(true)} />
       )}
 
