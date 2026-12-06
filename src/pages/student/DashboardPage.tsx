@@ -273,27 +273,20 @@ export function DashboardPage() {
         {isDesktop ? (
         <>
         {/* ===================== DESKTOP ===================== */}
-        {/* Hero — readiness (wide, with ring) */}
-        <section style={{ background: "var(--app-hero-grad)", border: "1px solid var(--app-line)", borderRadius: 22, padding: "26px 30px 22px", animation: mounted ? "dp-slideUp .5s ease both" : "none" }}>
-          <div style={{ display: "flex", gap: 34, alignItems: "center" }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 17, color: "var(--app-muted)", fontWeight: 600 }}>{t.examReadiness}</div>
-              <div style={{ margin: "18px 0 14px", height: 14, borderRadius: 8, background: "var(--app-track)", border: "1px solid var(--app-line)", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: 0, width: `${examPrediction}%`, borderRadius: 7, background: "linear-gradient(90deg,var(--app-teal-light),var(--app-teal) 45%,var(--app-blue))", transition: "width 1.1s cubic-bezier(.22,.9,.3,1)" }}>
-                  <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg,var(--app-track-dash) 0 10px,transparent 10px 26px)", opacity: .55 }} />
-                </div>
-              </div>
-            </div>
-            <div style={{ position: "relative", flex: "none", width: 154, height: 154, display: "grid", placeItems: "center" }}>
-              <Ring value={examPrediction} size={154} stroke={13} id="dp-hero-ring" />
-              <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}>
-                <span style={{ fontSize: 46, fontWeight: 800, fontFamily: "'JetBrains Mono', monospace", background: "linear-gradient(92deg,var(--app-teal-light),var(--app-blue))", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", letterSpacing: "-.03em", lineHeight: 1 }}>
-                  <AnimatedNumber value={examPrediction} suffix="%" />
-                </span>
-              </div>
+        {/* Hero — readiness (compact: label + % inline, thin bar, full-width CTA) */}
+        <section style={{ background: "var(--app-hero-grad)", border: "1px solid var(--app-line)", borderRadius: 20, padding: "16px 22px", animation: mounted ? "dp-slideUp .5s ease both" : "none" }}>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+            <span style={{ fontSize: 16, color: "var(--app-muted)", fontWeight: 600 }}>{t.examReadiness}</span>
+            <span style={{ marginLeft: "auto", fontSize: 34, fontWeight: 800, letterSpacing: "-.04em", fontFamily: "'JetBrains Mono', monospace", background: "linear-gradient(92deg,var(--app-teal-light),var(--app-blue))", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", lineHeight: 1 }}>
+              <AnimatedNumber value={examPrediction} suffix="%" />
+            </span>
+          </div>
+          <div style={{ margin: "12px 0", height: 12, borderRadius: 8, background: "var(--app-track)", border: "1px solid var(--app-line)", position: "relative", overflow: "hidden" }}>
+            <div style={{ position: "absolute", inset: 0, width: `${examPrediction}%`, borderRadius: 7, background: "linear-gradient(90deg,var(--app-teal-light),var(--app-teal) 45%,var(--app-blue))", transition: "width 1.1s cubic-bezier(.22,.9,.3,1)" }}>
+              <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg,var(--app-track-dash) 0 10px,transparent 10px 26px)", opacity: .55 }} />
             </div>
           </div>
-          <button disabled={!!starting} onClick={() => startFlow(4)} style={{ marginTop: 20, width: "100%", minHeight: 54, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, border: 0, borderRadius: 14, cursor: starting ? "wait" : "pointer", background: "linear-gradient(92deg,var(--app-teal),var(--app-blue))", color: "var(--app-cta-ink)", fontSize: 18.5, fontWeight: 800, letterSpacing: "-.01em", fontFamily: "inherit", boxShadow: "var(--app-cta-shadow)", opacity: starting === "4" ? 0.7 : 1 }}>
+          <button disabled={!!starting} onClick={() => startFlow(4)} style={{ marginTop: 14, width: "100%", minHeight: 50, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, border: 0, borderRadius: 14, cursor: starting ? "wait" : "pointer", background: "linear-gradient(92deg,var(--app-teal),var(--app-blue))", color: "var(--app-cta-ink)", fontSize: 17, fontWeight: 800, letterSpacing: "-.01em", fontFamily: "inherit", boxShadow: "var(--app-cta-shadow)", opacity: starting === "4" ? 0.7 : 1 }}>
             ⚡ {starting === "4" ? t.loading : t.startExam}
           </button>
         </section>
