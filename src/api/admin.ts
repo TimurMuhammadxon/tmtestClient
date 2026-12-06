@@ -217,6 +217,7 @@ export const adminApplicationsApi = {
 export interface UserAdminDto {
   id: string;
   email: string;
+  phoneNumber?: string;
   firstName?: string;
   lastName?: string;
   role: string;

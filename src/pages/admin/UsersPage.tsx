@@ -93,7 +93,7 @@ export function UsersPage() {
       {/* Search */}
       <div className="flex gap-2">
         <Input
-          placeholder="Email bo'yicha qidirish..."
+          placeholder="Email yoki telefon bo'yicha qidirish..."
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { setSearch(searchInput); setPage(1); } }}
@@ -111,6 +111,7 @@ export function UsersPage() {
               <TableRow>
                 <TableHead>Ism Familiya</TableHead>
                 <TableHead>Email</TableHead>
+                <TableHead>Telefon</TableHead>
                 <TableHead className="w-28">Rol</TableHead>
                 <TableHead className="w-44">Obuna tugashi</TableHead>
                 <TableHead className="w-40">Ro'yxatdan o'tgan</TableHead>
@@ -126,6 +127,7 @@ export function UsersPage() {
                   <TableRow key={u.id}>
                     <TableCell className="text-sm">{[u.firstName, u.lastName].filter(Boolean).join(" ") || "—"}</TableCell>
                     <TableCell className="font-mono text-sm">{u.email}</TableCell>
+                    <TableCell className="font-mono text-sm">{u.phoneNumber ?? "—"}</TableCell>
                     <TableCell>
                       <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${ROLE_COLORS[u.role] ?? "bg-slate-100 text-slate-600 dark:bg-slate-900/50 dark:text-slate-400"}`}>
                         {u.role}
@@ -158,7 +160,7 @@ export function UsersPage() {
               })}
               {data?.items.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center text-muted-foreground py-10">
+                  <TableCell colSpan={7} className="text-center text-muted-foreground py-10">
                     Foydalanuvchilar topilmadi
                   </TableCell>
                 </TableRow>
