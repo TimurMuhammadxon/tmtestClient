@@ -12,8 +12,6 @@ export function AppLayout() {
   const location = useLocation();
   const navigate = useNavigate();
   const fontScale = usePrefsStore((s) => s.fontScale);
-  const theme = usePrefsStore((s) => s.theme);
-  const logo = theme === "dark" ? "/pravadrive-logo-horizontal.svg" : "/pravadrive-logo-horizontal-light.svg";
   const isAttempt = location.pathname.startsWith("/attempts/");
   const isStudent = useAuthStore((s) => s.user?.role) === "Student";
 
@@ -56,13 +54,6 @@ export function AppLayout() {
           <div className="hidden md:block flex-shrink-0">
             <StudentTopBar />
           </div>
-        )}
-
-        {/* Mobile header — slim logo bar; nav lives in the bottom bar now */}
-        {!isAttempt && (
-          <header className="md:hidden flex items-center px-4 h-14 border-b bg-background flex-shrink-0" style={{ borderColor: "var(--app-line)" }}>
-            <img src={logo} alt="pravadrive" style={{ height: 30, width: "auto" }} />
-          </header>
         )}
 
         {/* Page content — user-adjustable text/zoom scale */}
