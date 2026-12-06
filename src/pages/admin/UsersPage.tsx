@@ -20,6 +20,17 @@ const ROLE_COLORS: Record<string, string> = {
   Student:    "bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-900/50 dark:text-slate-400 dark:border-slate-700/30",
 };
 
+// Pretty-print a stored +998XXXXXXXXX phone as "+998 XX XXX XX XX".
+function formatPhone(p?: string): string {
+  if (!p) return "—";
+  const d = p.replace(/\D/g, "");
+  if (d.length === 12 && d.startsWith("998")) {
+    const n = d.slice(3);
+    return `+998 ${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5, 7)} ${n.slice(7, 9)}`;
+  }
+  return p;
+}
+
 export function UsersPage() {
   const qc = useQueryClient();
   const [page, setPage] = useState(1);
@@ -127,7 +138,7 @@ export function UsersPage() {
                   <TableRow key={u.id}>
                     <TableCell className="text-sm">{[u.firstName, u.lastName].filter(Boolean).join(" ") || "—"}</TableCell>
                     <TableCell className="font-mono text-sm">{u.email}</TableCell>
-                    <TableCell className="font-mono text-sm">{u.phoneNumber ?? "—"}</TableCell>
+                    <TableCell className="font-mono text-sm whitespace-nowrap">{formatPhone(u.phoneNumber)}</TableCell>
                     <TableCell>
                       <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${ROLE_COLORS[u.role] ?? "bg-slate-100 text-slate-600 dark:bg-slate-900/50 dark:text-slate-400"}`}>
                         {u.role}

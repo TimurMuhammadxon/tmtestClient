@@ -43,6 +43,12 @@ const primaryBtn = {
   boxShadow: "var(--app-cta-shadow)",
 } as const;
 
+// Formats raw input into Uzbek national format "XX XXX XX XX" (max 9 digits).
+const formatUzNational = (raw: string) => {
+  const d = raw.replace(/\D/g, "").slice(0, 9);
+  return [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(" ");
+};
+
 export function LoginPage() {
   const navigate = useNavigate();
   const setTokens = useAuthStore((s) => s.setTokens);
@@ -78,11 +84,12 @@ export function LoginPage() {
   };
 
   const sendCode = async () => {
-    if (!phone.trim()) return;
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length !== 9) return;
     setPhoneBusy(true);
     setPhoneError(null);
     try {
-      await authApi.requestPhoneCode(phone.trim());
+      await authApi.requestPhoneCode("+998" + digits);
       setCodeStep(true); // backend always 200 (no enumeration)
     } catch {
       setPhoneError(t.error);
@@ -96,7 +103,7 @@ export function LoginPage() {
     setPhoneBusy(true);
     setPhoneError(null);
     try {
-      const res = await authApi.verifyPhoneCode(phone.trim(), code.trim());
+      const res = await authApi.verifyPhoneCode("+998" + phone.replace(/\D/g, ""), code.trim());
       setTokens(res.accessToken, res.refreshToken);
       navigate("/dashboard");
     } catch {
@@ -105,6 +112,8 @@ export function LoginPage() {
       setPhoneBusy(false);
     }
   };
+
+  const phoneDigits = phone.replace(/\D/g, "");
 
   const tabStyle = (active: boolean) => ({
     flex: 1,
@@ -189,16 +198,21 @@ export function LoginPage() {
             <>
               <div className="space-y-1.5">
                 <Label htmlFor="phone" style={labelStyle}>{t.phoneNumberLabel}</Label>
-                <Input id="phone" type="tel" inputMode="tel" placeholder={t.phonePlaceholder}
-                  autoComplete="tel" style={inputStyle} value={phone}
-                  onChange={(e) => setPhone(e.target.value)} />
+                <div style={{ display: "flex", alignItems: "center", gap: 8, height: 40, padding: "0 12px", borderRadius: 8, background: "var(--app-surface-2)", border: "1px solid var(--app-line)" }}>
+                  <span style={{ fontSize: 17, lineHeight: 1 }}>🇺🇿</span>
+                  <span style={{ color: "var(--app-ink)", fontWeight: 600, fontSize: 14 }}>+998</span>
+                  <input id="phone" type="tel" inputMode="numeric" placeholder="90 123 45 67"
+                    autoComplete="tel" value={phone}
+                    onChange={(e) => setPhone(formatUzNational(e.target.value))}
+                    style={{ flex: 1, minWidth: 0, border: "none", outline: "none", background: "transparent", color: "var(--app-ink)", fontSize: 14, fontFamily: "inherit", letterSpacing: "0.03em" }} />
+                </div>
                 <p style={{ color: "var(--app-dim)", fontSize: "12px" }}>{t.phoneLoginHint}</p>
               </div>
               {phoneError && (
                 <div style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)", borderRadius: 8, padding: "10px 12px", color: "#dc2626", fontSize: 13 }}>{phoneError}</div>
               )}
-              <button type="button" disabled={phoneBusy || !phone.trim()} onClick={sendCode}
-                style={{ ...primaryBtn, cursor: phoneBusy ? "not-allowed" : "pointer", opacity: !phone.trim() ? 0.6 : 1 }}>
+              <button type="button" disabled={phoneBusy || phoneDigits.length !== 9} onClick={sendCode}
+                style={{ ...primaryBtn, cursor: phoneBusy ? "not-allowed" : "pointer", opacity: phoneDigits.length !== 9 ? 0.6 : 1 }}>
                 <Phone style={{ width: 16, height: 16 }} />
                 {phoneBusy ? t.loadingText : t.getCodeBtn}
               </button>
