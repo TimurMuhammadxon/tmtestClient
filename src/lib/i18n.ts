@@ -346,7 +346,8 @@ const translations = {
     paymentSecure: "Barcha to'lovlar xavfsiz.",
     paymentQuestions: "To'lov bo'yicha savollar bormi?",
     paymentError: "To'lov sahifasini ochishda xatolik",
-    saleBadge: "Sentabr oxirigacha",
+    saleBadge: "{month} oxirigacha",
+    saleMonths: ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"],
     saveLabel: "tejaysiz",
     subscribeNow: "Obuna bo'lish",
     trialActive: "Bepul sinov faol",
@@ -778,7 +779,8 @@ const translations = {
     teacherPlanDesc: "Возможности тарифа ученика + управление группами и тестовые ссылки",
     paymentSecure: "Все платежи безопасны.",
     paymentQuestions: "Вопросы по оплате?",
-    saleBadge: "До конца сентября",
+    saleBadge: "До конца {month}",
+    saleMonths: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
     saveLabel: "экономия",
     subscribeNow: "Оформить",
     trialActive: "Бесплатный период активен",
@@ -1212,7 +1214,8 @@ const translations = {
     paymentSecure: "Барча тўловлар хавфсиз.",
     paymentQuestions: "Тўлов бўйича саволлар борми?",
     paymentError: "Тўлов саҳифасини очишда хатолик",
-    saleBadge: "Сентябр охиригача",
+    saleBadge: "{month} охиригача",
+    saleMonths: ["Январ", "Феврал", "Март", "Апрел", "Май", "Июн", "Июл", "Август", "Сентябр", "Октябр", "Ноябр", "Декабр"],
     saveLabel: "тежайсиз",
     subscribeNow: "Обуна бўлиш",
     trialActive: "Бепул синов фаол",
@@ -1322,7 +1325,7 @@ export function getT() {
 export const t = new Proxy({} as (typeof translations)["uz-latn"], {
   get(_target, prop: string) {
     const lang = useLanguageStore.getState().lang;
-    return (translations[lang] as Record<string, string>)[prop];
+    return (translations[lang] as Record<string, unknown>)[prop];
   },
 });
 

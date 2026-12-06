@@ -120,7 +120,7 @@ function PricingCard({
           </span>
           <span className="inline-flex items-center gap-1 font-medium text-amber-400/90">
             <Clock className="h-3 w-3" />
-            {t.saleBadge}
+            {t.saleBadge.replace("{month}", t.saleMonths[new Date().getMonth()])}
           </span>
         </div>
       </div>
